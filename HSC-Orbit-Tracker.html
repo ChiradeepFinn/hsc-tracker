@@ -385,7 +385,7 @@ const lset = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
 
 function loadP(){ try { return normalise(JSON.parse(lget(LS.d))); } catch(e){ return newProgress(); } }
 function loadCfg(){
-  let c = {owner:"",repo:"",branch:"main",path:"data/progress.json",token:""};
+  let c = {owner:"ChiradeepFinn",repo:"hsc-tracker",branch:"main",path:"data/progress.json",token:""};
   try { Object.assign(c, JSON.parse(lget(LS.g)) || {}); } catch(e){}
   if (!c.owner && /\.github\.io$/.test(location.hostname)){ c.owner = location.hostname.split(".")[0]; const r = location.pathname.split("/")[1]; if (r) c.repo = r; }
   return c;
