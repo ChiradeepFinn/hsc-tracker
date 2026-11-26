@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HSC Orbit — half-yearly tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff6b4a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:linear-gradient(135deg,#ff7a68 0%,#ff9d78 48%,#ffc7a1 100%);--card:#fff;--ink:#2b2030;--mut:#8b7d8f;--line:#f2e7e5;--acc:#ff6b4a;--acc2:#ffb347;--track:#f6e9e6;--sideInk:#fff;--sideBg:rgba(255,255,255,.16);--sideAct:#fff;--sideActInk:#e8553a;--shadow:0 12px 32px rgba(140,45,30,.14);--chip:#fff3ef;--ok:#14997f;--warn:#e69500;--bad:#d64545;--top:#fff;--r:22px}
+[data-theme=dark]{--bg:radial-gradient(1100px 650px at 88% -8%,#3b1d44 0,transparent 60%),radial-gradient(900px 600px at -8% 108%,#35150f 0,transparent 55%),#0b0810;--card:#181220;--ink:#f4edf6;--mut:#a698ad;--line:#2b2232;--track:#2a2131;--sideInk:#d9cfe0;--sideBg:rgba(255,255,255,.03);--sideAct:#26192e;--sideActInk:#ff8a6b;--shadow:0 12px 32px rgba(0,0,0,.45);--chip:#241a2c;--top:#181220}
+*{box-sizing:border-box}html,body{margin:0}body{font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;color:var(--ink);background:var(--bg);background-attachment:fixed;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:22px 16px;display:flex;flex-direction:column;gap:6px;color:var(--sideInk)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px;margin:0 8px 18px}
+.logo svg{width:34px;height:34px}.logo small{display:block;font-weight:500;font-size:11px;opacity:.75;letter-spacing:.4px}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:600;color:inherit;text-align:left;width:100%}
+.nv:hover{background:var(--sideBg)}.nv.on{background:var(--sideAct);color:var(--sideActInk);box-shadow:var(--shadow)}
+.ic{width:20px;height:20px;flex:none}
+.sp{flex:1}.tg{display:flex;background:var(--sideBg);border-radius:14px;padding:4px;gap:4px}
+.tg button{flex:1;padding:8px;border-radius:11px;font-weight:600;color:inherit;display:flex;gap:6px;align-items:center;justify-content:center}
+.tg button.on{background:var(--sideAct);color:var(--sideActInk)}
+.main{padding:22px 26px 90px;min-width:0}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:20px;color:#fff;flex-wrap:wrap}
+[data-theme=dark] .top{color:var(--ink)}
+.hello{flex:1;min-width:200px}.hello h1{margin:0;font-size:24px;font-weight:800}.hello p{margin:2px 0 0;opacity:.85}
+.srch{position:relative;flex:1;max-width:380px;min-width:180px}
+.srch input{width:100%;padding:12px 16px 12px 40px;border-radius:16px;border:0;background:var(--top);color:var(--ink);box-shadow:var(--shadow)}
+.srch .ic{position:absolute;left:12px;top:11px;color:var(--mut)}
+.sr{position:absolute;z-index:30;left:0;right:0;top:50px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);max-height:420px;overflow:auto;padding:6px;color:var(--ink)}
+.sr .it{padding:10px 12px;border-radius:12px}.sr .it:hover{background:var(--chip)}.sr .tp{display:flex;justify-content:space-between;gap:10px;padding:4px 0 0 8px;color:var(--mut);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--top);color:var(--ink);font-weight:600;font-size:13px;box-shadow:var(--shadow)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--mut)}.pill.ok i{background:var(--ok)}.pill.dirty i,.pill.syncing i{background:var(--warn)}.pill.error i,.pill.offline i{background:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 12px;font-size:16px}.card h3 small{font-weight:500;color:var(--mut);font-size:12px;margin-left:6px}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.mut{color:var(--mut)}.row{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}
+.btn{padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:700;box-shadow:0 8px 20px rgba(255,107,74,.35)}
+.btn.sec{background:var(--chip);color:var(--ink);box-shadow:none}.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}.btn.bad{background:var(--bad);box-shadow:none}
+.bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden;position:relative}.bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55}
+.big{font-size:44px;font-weight:800;line-height:1}.sj{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.hero{background:linear-gradient(135deg,#ff6b4a,#ff9d5c 60%,#ffc27a);color:#fff;position:relative;overflow:hidden}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#6b2c5f,#c2476a 60%,#ff8a5c)}
+.hero svg.art{position:absolute;right:-20px;top:-20px;width:260px;height:260px;opacity:.9;pointer-events:none}.hero .big{font-size:64px}
+.hero h3{color:#fff}.hero .mut{color:rgba(255,255,255,.85)}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mini span{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.wk{display:flex;gap:12px;align-items:flex-end;height:170px}.wk .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.wk .b{width:100%;max-width:38px;border-radius:12px 12px 6px 6px;border:2px solid var(--acc);background:repeating-linear-gradient(135deg,var(--acc) 0 3px,transparent 3px 8px);min-height:4px}
+.wk .b.t{background:linear-gradient(180deg,var(--acc2),var(--acc));border-color:transparent}.wk small{color:var(--mut);font-size:11px}
+.dots{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:5px;overflow:auto;padding-bottom:4px}
+.dots i{width:14px;height:14px;border-radius:5px;background:var(--track)}.dots i.l1{background:color-mix(in srgb,var(--acc) 30%,var(--track))}.dots i.l2{background:color-mix(in srgb,var(--acc) 55%,var(--track))}.dots i.l3{background:color-mix(in srgb,var(--acc) 80%,var(--track))}.dots i.l4{background:var(--acc)}.dots i.f{opacity:.35}
+.task{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--chip);margin-bottom:8px}
+.task.done{opacity:.55}.task.done b{text-decoration:line-through}
+.ck{width:26px;height:26px;border-radius:9px;border:2px solid var(--acc);flex:none;display:grid;place-items:center;color:#fff}.ck.on{background:var(--acc)}.ck.half{background:linear-gradient(135deg,var(--acc) 50%,transparent 50%)}
+.task .tm{flex:1;min-width:0}.task .tm b{display:block}.task .tm small{color:var(--mut)}.mins{font-weight:700;color:var(--mut);white-space:nowrap}
+.mv{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:4px 6px;font-size:12px;width:116px;color:var(--ink)}
+.ib{width:32px;height:32px;border-radius:10px;background:var(--card);color:var(--acc);display:grid;place-items:center}
+.blk{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.strip{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:14px}.dchip{min-width:62px;padding:8px 6px;border-radius:16px;background:var(--chip);text-align:center;font-weight:600;flex:none;position:relative}
+.dchip small{display:block;color:var(--mut);font-weight:500}.dchip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}.dchip.on small{color:#fff}.dchip.ex::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 4px}.tbl th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;text-align:center;padding:4px}
+.tbl td{padding:6px 4px;background:var(--chip);text-align:center}.tbl td:first-child{border-radius:12px 0 0 12px;text-align:left;padding-left:12px}.tbl td:last-child{border-radius:0 12px 12px 0}
+.tbl .ck{margin:auto;width:22px;height:22px}.tbl tr.sh td{background:none;font-weight:800;padding-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.fc{padding:7px 14px;border-radius:99px;background:var(--chip);font-weight:600}.fc.on{background:var(--ink);color:var(--card)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-size:12px;font-weight:700;color:var(--mut)}
+.field input,.field select,.field textarea,.in{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dim{position:fixed;inset:0;background:rgba(10,5,15,.5);z-index:40}.dr{position:fixed;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--card);z-index:41;overflow:auto;padding:22px;box-shadow:-10px 0 40px rgba(0,0,0,.35)}
+.dr h2{margin:0 0 4px}.st{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--chip);margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:14px;z-index:60;font-weight:600}
+.tbar{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--ink);color:var(--card);padding:10px 14px;border-radius:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.ring text{fill:var(--ink)}.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.note{padding:12px 14px;border-radius:14px;background:var(--chip);color:var(--mut);font-size:13px}.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink)}
+.uc{display:inline-flex;width:22px;height:22px;border-radius:7px;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--track);margin:2px}.uc.f{background:var(--acc);color:#fff}.uc.h{background:color-mix(in srgb,var(--acc) 35%,var(--track))}
+.bnav{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:16px 14px 96px}.c7,.c5,.c6,.c4,.c8{grid-column:span 12}.hero svg.art{width:180px;height:180px}
+.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--card);padding:6px 4px;overflow:auto;box-shadow:0 -8px 24px rgba(0,0,0,.18)}.bnav button{flex:1;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;color:var(--mut);padding:6px 2px}.bnav button.on{color:var(--acc)}
+.tbl{display:block;overflow:auto}.two{grid-template-columns:1fr}.mv{width:96px}.big{font-size:36px}}
+@media(max-width:900px){.task{flex-wrap:wrap}.task .tm{min-width:150px}.mv{width:auto;flex:1}.strip{scrollbar-width:none}.top{color:#fff}.hello h1{font-size:21px}}
+html,body{overflow-x:hidden}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <header class="top">
+      <div class="hello" id="hello"></div>
+      <div class="srch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search units and topics…"><div id="sr" class="sr" hidden></div></div>
+      <button class="pill" id="pill" data-a="nav" data-v="settings"></button>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<div id="drawer"></div>
+<div id="tbar"></div>
+<div id="toast" hidden></div>
+<script id="engine">
+/* ===== ENGINE (pure logic, no DOM) ===== */
+const UNITS = {"Tamil-U1":{"subject":"Tamil","title":"Unit 1: மொழி","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Prose: உயர்தனிச் செம்மொழி","Poetry: இளம் தமிழே, தமிழாக்கம்","Supp: தலைக்குளம்","Grammar: தமிழாய் எழுதுவோம்"]},"Tamil-U2":{"subject":"Tamil","title":"Unit 2: இயற்கை, சமூகம்","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Prose: பெருமழைக்காலம்","Poetry: பிறகொரு நாள் கோடை, நெடுநல்வாடை","Supp: முதல் கல்","Grammar: நால்வகைப் பொருத்தங்கள்"]},"Tamil-U3":{"subject":"Tamil","title":"Unit 3: பண்பாடு","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Prose: பண்பாட்டு அசைவுகள்","Poetry: கம்பராமாயணம், விருந்தினர் இல்லம்","Supp: உரிமைத்தாகம்","Grammar: பொருள் மயக்கம்"]},"Tamil-U4":{"subject":"Tamil","title":"Unit 4: கல்வி","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Prose: பண்டைய காலத்துப் பள்ளிக்கூடங்கள்","Poetry: இதில் வெற்றி பெற, இடைக்காலக் கவிதைகள்","Supp: இதில் வெற்றி பெற","Grammar: புணர்ச்சி விதிகள்"]},"Tamil-U5":{"subject":"Tamil","title":"Unit 5: கலை, இலக்கியம்","priority":false,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Prose: மதராசபட்டினம்","Poetry: தெய்வமணிமாலை, தேவாரம்","Supp: தலைமுறை","Grammar: படிமம்"]},"Tamil-U6":{"subject":"Tamil","title":"Unit 6: நாகரிகம், தொழில்","priority":false,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Prose: திரையரங்குத் துறை","Poetry: குற்றாலக் குறவஞ்சி, திருக்குறள்","Supp: ஆசிரியர் வீறு","Grammar: ஆக்கப்பெயர்கள்"]},"Tamil-U7":{"subject":"Tamil","title":"Unit 7: சமூகவியல்","priority":false,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Prose: இலக்கியத்தில் மேலாண்மை, மெய்ப்பாட்டியல்","Poetry: இரட்சணிய யாத்திரிகம், புறநானூறு","Supp: கோடை மழை","Grammar: அணியிலக்கணம்"]},"Tamil-U8":{"subject":"Tamil","title":"Unit 8: அறவியல்","priority":false,"hy":false,"tail":true,"fp":120,"rv":30,"components":["Prose: மெய்ப்பாட்டியல்","Poetry: சிலப்பதிகாரம்","Supp: ரட்சணிய சமய நாவல்","Grammar: அணியிலக்கணம், மெய்ப்பாடு, புணர்ச்சி உறுப்புகள்"]},"English-U1":{"subject":"English","title":"Unit 1: Two Gentlemen of Verona","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Prose: Two Gentlemen of Verona","Poem: The Castle","Supp: God Sees the Truth But Waits","Grammar: Tenses, Prepositions, Question Tags, Syllabification"]},"English-U2":{"subject":"English","title":"Unit 2: A Nice Cup of Tea","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Prose: A Nice Cup of Tea","Poem: Our Casuarina Tree","Supp: Life of Pi","Grammar: Voices, Reported Speech, Compound Words"]},"English-U3":{"subject":"English","title":"Unit 3: In Celebration of Being Alive","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Prose: In Celebration of Being Alive","Poem: All the World's a Stage","Supp: The Hour of Truth","Grammar: Simple/Complex/Compound Sentences"]},"English-U4":{"subject":"English","title":"Unit 4: The Summit","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Prose: The Summit","Poem: Ulysses","Supp: The Midnight Visitor","Grammar: Conditional Clauses, Subject-Verb Agreement"]},"English-U5":{"subject":"English","title":"Unit 5: Chair","priority":false,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Prose: Chair","Poem: A Father to his Son","Supp: All Summer in a Day","Grammar: Non-Finite Verbs, Idioms & Phrases"]},"English-U6":{"subject":"English","title":"Unit 6: On the Rule of the Road","priority":false,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Prose: On the Rule of the Road","Poem: Incident of the French Camp","Supp: Remember Caesar","Grammar: Error Spotting, Formal Letter, Essay Writing"]},"English-LangSkills":{"subject":"English","title":"Language Skills Block","priority":false,"hy":false,"tail":true,"fp":120,"rv":30,"components":["Advanced Comprehension","Note-making & Report Writing","Dialogue Writing","Phonetic Transcription","Comprehensive Review U1-U6"]},"Maths-Ch1":{"subject":"Mathematics","title":"Ch 1: Applications of Matrices and Determinants","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Ex 1.1: Inverse/Adjoint","Ex 1.2-1.3: Rank & Inversion","Ex 1.4-1.6: Cramer's & Gaussian","Ex 1.7-1.8: Systems & MCQs"]},"Maths-Ch2":{"subject":"Mathematics","title":"Ch 2: Complex Numbers","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Ex 2.1-2.4: Powers, Algebra, Conjugates","Ex 2.5-2.6: Modulus & Locus","Ex 2.7-2.9: Polar form, De Moivre, MCQs"]},"Maths-Ch3":{"subject":"Mathematics","title":"Ch 3: Theory of Equations","priority":true,"hy":true,"tail":false,"fp":180,"rv":45,"components":["Ex 3.1-3.3: Vieta's, Roots in AP/GP","Ex 3.4-3.6: Reciprocal & Descartes'","Ex 3.7: MCQs"]},"Maths-Ch4":{"subject":"Mathematics","title":"Ch 4: Inverse Trigonometric Functions","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Ex 4.1-4.5: Properties & Identities","Ex 4.6: MCQs"]},"Maths-Ch5":{"subject":"Mathematics","title":"Ch 5: Two Dimensional Analytical Geometry II","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Ex 5.1-5.2: Circles & Conics","Ex 5.3-5.5: Tangents & Normals","Ex 5.6: MCQs"]},"Maths-Ch6":{"subject":"Mathematics","title":"Ch 6: Applications of Vector Algebra","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Ex 6.1-6.3: Products (Scalar/Vector/Triple)","Ex 6.4-6.8: Lines & Planes","Ex 6.9-6.10: Distance & MCQs"]},"Maths-Ch7":{"subject":"Mathematics","title":"Ch 7: Applications of Differential Calculus","priority":true,"hy":false,"tail":false,"fp":210,"rv":50,"components":["Ex 7.1-7.5: Rates, Tangents, Theorems","Ex 7.6-7.9: Monotonicity, Extrema, Asymptotes","Ex 7.10: MCQs"]},"Maths-Ch8":{"subject":"Mathematics","title":"Ch 8: Differentials and Partial Derivatives","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Ex 8.1-8.3: Linear Approx, Limits","Ex 8.4-8.7: Partial Derivatives, Euler's Theorem, MCQs"]},"Maths-Ch9":{"subject":"Mathematics","title":"Ch 9: Applications of Integration","priority":true,"hy":false,"tail":false,"fp":210,"rv":50,"components":["Ex 9.1-9.5: Definite Integrals, Properties","Ex 9.6-9.10: Reduction, Area, Volume"]},"Maths-Ch10":{"subject":"Mathematics","title":"Ch 10: Ordinary Differential Equations","priority":false,"hy":false,"tail":false,"fp":180,"rv":45,"components":["Ex 10.5-10.7: Variable Separable, Homogeneous, Linear","Ex 10.8: Applications","Ex 10.1-10.4, 10.9: Formation & MCQs"]},"Maths-Ch11":{"subject":"Mathematics","title":"Ch 11: Probability Distributions","priority":false,"hy":false,"tail":true,"fp":150,"rv":40,"components":["Ex 11.4-11.5: Expectation, Variance, Binomial","Ex 11.1-11.3, 11.6: RV, PDF/CDF, MCQs"]},"Maths-Ch12":{"subject":"Mathematics","title":"Ch 12: Discrete Mathematics","priority":false,"hy":false,"tail":true,"fp":120,"rv":30,"components":["Ex 12.2: Truth Tables & Logic","Ex 12.1, 12.3: Binary Operations & MCQs"]},"Physics-U1":{"subject":"Physics","title":"Unit 1: Electrostatics","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Coulomb's Law & Electric Field","Electrostatic Potential","Capacitors & Dielectrics"]},"Physics-U2":{"subject":"Physics","title":"Unit 2: Current Electricity","priority":true,"hy":true,"tail":false,"fp":180,"rv":45,"components":["Ohm's Law & Kirchhoff's Rules","Wheatstone's Bridge","Joule Heating"]},"Physics-U3":{"subject":"Physics","title":"Unit 3: Magnetism & Magnetic Effects of Electric Current","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Biot-Savart Law & Ampere's Circuital Law","Lorentz Force","Magnetic Properties of Materials"]},"Physics-U4":{"subject":"Physics","title":"Unit 4: Electromagnetic Induction & Alternating Current","priority":true,"hy":true,"tail":false,"fp":180,"rv":45,"components":["Faraday's Law & Lenz's Law","Self & Mutual Induction","AC Circuits & Resonance"]},"Physics-U5":{"subject":"Physics","title":"Unit 5: Electromagnetic Waves","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Displacement Current","Maxwell's Equations","EM Wave Spectrum"]},"Physics-U6":{"subject":"Physics","title":"Unit 6: Ray Optics","priority":true,"hy":true,"tail":false,"fp":210,"rv":50,"components":["Spherical Mirrors","Refraction & Total Internal Reflection","Thin Lens","Prism & Dispersion"]},"Physics-U7":{"subject":"Physics","title":"Unit 7: Wave Optics","priority":true,"hy":false,"tail":false,"fp":210,"rv":50,"components":["Theories of Light & Huygens' Principle","Interference","Diffraction & Polarisation","Optical Instruments"]},"Physics-U8":{"subject":"Physics","title":"Unit 8: Dual Nature of Radiation & Matter","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Electron Emission & Photoelectric Effect","Einstein's Equation","Matter Waves & De Broglie Wavelength","X-ray Spectra"]},"Physics-U9":{"subject":"Physics","title":"Unit 9: Atomic & Nuclear Physics","priority":false,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Atomic Models & Spectra","Nuclear Properties & Binding Energy","Radioactivity","Nuclear Fission/Fusion"]},"Physics-U10":{"subject":"Physics","title":"Unit 10: Electronics & Communication","priority":false,"hy":false,"tail":true,"fp":180,"rv":45,"components":["Semiconductors, Diodes & Rectifiers","Transistors & Amplifiers","Digital Logic Gates","Modulation & Communication Systems"]},"Physics-U11":{"subject":"Physics","title":"Unit 11: Recent Developments in Physics","priority":false,"hy":false,"tail":true,"fp":90,"rv":25,"components":["Nanoscience & Nanotechnology","Robotics","Other recent developments in the chapter"]},"Chemistry-U1":{"subject":"Chemistry","title":"Unit 1: Metallurgy","priority":false,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Occurrence of Metals","Concentration of Ores","Extraction & Refining"]},"Chemistry-U2":{"subject":"Chemistry","title":"Unit 2: p-Block Elements I","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Group 13 Elements","Group 14 Elements","Boron & Carbon Compounds"]},"Chemistry-U3":{"subject":"Chemistry","title":"Unit 3: p-Block Elements II","priority":false,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Group 15, 16, 17, 18 Elements","Oxoacids of Halogens","Noble Gas Compounds"]},"Chemistry-U4":{"subject":"Chemistry","title":"Unit 4: Transition & Inner Transition Elements","priority":false,"hy":true,"tail":false,"fp":120,"rv":30,"components":["d-Block Characteristics","Potassium Permanganate & Dichromate","f-Block: Lanthanides & Actinides"]},"Chemistry-U5":{"subject":"Chemistry","title":"Unit 5: Coordination Chemistry","priority":false,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Werner's Theory & IUPAC Nomenclature","Bonding in Coordination Compounds","Isomerism & Applications"]},"Chemistry-U6":{"subject":"Chemistry","title":"Unit 6: Solid State","priority":false,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Crystal Lattices & Unit Cells","Packing Efficiency","Imperfections in Solids"]},"Chemistry-U7":{"subject":"Chemistry","title":"Unit 7: Chemical Kinetics","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Rate of Reaction","Integrated Rate Equations","Collision Theory"]},"Chemistry-U8":{"subject":"Chemistry","title":"Unit 8: Ionic Equilibrium","priority":true,"hy":true,"tail":false,"fp":150,"rv":40,"components":["Acids & Bases (Arrhenius, Bronsted-Lowry, Lewis)","Ionisation of Water & pH Scale","Weak Acids/Bases, Common Ion Effect & Buffers","Salt Hydrolysis & Solubility Product"]},"Chemistry-U9":{"subject":"Chemistry","title":"Unit 9: Electrochemistry","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Nernst Equation","Kohlrausch's Law","Batteries & Fuel Cells"]},"Chemistry-U10":{"subject":"Chemistry","title":"Unit 10: Surface Chemistry","priority":true,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Adsorption","Catalysis","Colloids & Emulsions"]},"Chemistry-U11":{"subject":"Chemistry","title":"Unit 11: Hydroxy Compounds & Ethers","priority":false,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Alcohols: Preparation & Properties","Phenols","Ethers"]},"Chemistry-U12":{"subject":"Chemistry","title":"Unit 12: Carbonyl Compounds & Carboxylic Acids","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Aldehydes & Ketones","Carboxylic Acids: Reactions","Acidity & Derivatives"]},"Chemistry-U13":{"subject":"Chemistry","title":"Unit 13: Organic Nitrogen Compounds","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["Nitro Compounds","Amines: Classification & Synthesis","Diazonium Salts"]},"Chemistry-U14":{"subject":"Chemistry","title":"Unit 14: Biomolecules","priority":false,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Carbohydrates & Proteins","Nucleic Acids (DNA/RNA)","Vitamins & Hormones"]},"Chemistry-U15":{"subject":"Chemistry","title":"Unit 15: Chemistry in Everyday Life","priority":false,"hy":false,"tail":true,"fp":90,"rv":25,"components":["Drugs & Medicines","Cleansing Agents","Chemicals in Food","Polymers"]},"CS-Ch1":{"subject":"Computer Science","title":"Ch 1: Function","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Introduction to Functions","Parameters & Arguments","Scope of Variables"]},"CS-Ch2":{"subject":"Computer Science","title":"Ch 2: Data Abstraction","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Abstract Data Types","Constructors & Selectors"]},"CS-Ch3":{"subject":"Computer Science","title":"Ch 3: Scoping","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Local & Global Scope","LEGB Rule"]},"CS-Ch4":{"subject":"Computer Science","title":"Ch 4: Algorithmic Strategies","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["Algorithm Characteristics","Searching & Sorting","Asymptotic Notations"]},"CS-Ch5":{"subject":"Computer Science","title":"Ch 5: Python - Variables & Operators","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Tokens & Data Types","Operators & Expressions"]},"CS-Ch6":{"subject":"Computer Science","title":"Ch 6: Control Structures","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Conditional Statements","Iterative Statements (for/while)"]},"CS-Ch7":{"subject":"Computer Science","title":"Ch 7: Python Functions","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["User-defined Functions","Lambda Functions","Recursion"]},"CS-Ch8":{"subject":"Computer Science","title":"Ch 8: Strings & String Manipulation","priority":true,"hy":true,"tail":false,"fp":90,"rv":25,"components":["Accessing Strings","String Slicing & Built-in Methods"]},"CS-Ch9":{"subject":"Computer Science","title":"Ch 9: Lists, Tuples, Sets, Dictionary","priority":true,"hy":true,"tail":false,"fp":120,"rv":30,"components":["List Operations","Tuples & Sets","Dictionaries"]},"CS-Ch10":{"subject":"Computer Science","title":"Ch 10: Python Classes & Objects","priority":true,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Class Definition","Object Creation","Constructor __init__"]},"CS-Ch11":{"subject":"Computer Science","title":"Ch 11: Database Concepts","priority":true,"hy":false,"tail":false,"fp":120,"rv":30,"components":["Introduction to DBMS","Relational Algebra","Normalization"]},"CS-Ch12":{"subject":"Computer Science","title":"Ch 12: Structured Query Language (SQL)","priority":true,"hy":false,"tail":false,"fp":150,"rv":40,"components":["DDL & DML Commands","Queries & Joins"]},"CS-Ch13":{"subject":"Computer Science","title":"Ch 13: Python and CSV Files","priority":true,"hy":false,"tail":false,"fp":90,"rv":25,"components":["Reading & Writing CSV Files in Python"]},"CS-Ch14":{"subject":"Computer Science","title":"Ch 14: Importing C++ Programs in Python","priority":false,"hy":false,"tail":true,"fp":60,"rv":25,"components":["Building & Importing C++ Modules"]},"CS-Ch15":{"subject":"Computer Science","title":"Ch 15: Data Manipulation Through SQL","priority":false,"hy":false,"tail":true,"fp":90,"rv":25,"components":["Connecting Python with SQLite","Executing Queries"]},"CS-Ch16":{"subject":"Computer Science","title":"Ch 16: Data Visualization Using Pyplot","priority":false,"hy":false,"tail":true,"fp":60,"rv":25,"components":["Line Charts, Bar Charts, Scatter Plots using Matplotlib"]}};
+const KEYS = Object.keys(UNITS);
+const SUBJ = ["Mathematics","Chemistry","English","Computer Science","Tamil","Physics"]; // exam order
+const SHORT = {Mathematics:"Maths",Physics:"Physics",Chemistry:"Chemistry","Computer Science":"CS",English:"English",Tamil:"Tamil"};
+const HARD = {Mathematics:1,Physics:1,Chemistry:1};
+const EXAMS = {Mathematics:"2026-12-15",Chemistry:"2026-12-17",English:"2026-12-19","Computer Science":"2026-12-21",Tamil:"2026-12-22",Physics:"2026-12-24"};
+const PLAN_START = "2026-11-26", LAST_HY = "2026-12-24", NONHY_DEADLINE = "2027-02-15", HORIZON = "2027-02-28";
+const STEPS = ["Read","Book-back 1 mark","Book-back 2–3 marks","Book-back 5 marks","Practice","Self-test","Recall 1","Recall 2"];
+const STEP_SHORT = ["Rd","B1","B2","B5","Pr","St","Rc1","Rc2"];
+const LF = [.25,.10,.15,.20,.20,.10];
+const W = [20,10,10,10,20,10,10,10];
+const DEF_SET = {wkMorn:150,wkEve:210,sat:360,sun:360};
+const PAPER_CHK = {
+  eve:["Formula / key-points sheet written out (45 min)","10 mixed past-paper questions done","Weak-list units re-read","Hall ticket and stationery packed","In bed by 10:30 pm"],
+  morn:["20-min recall of the key list","Light breakfast and water bottle","Reach the centre early"],
+  after:["Wrote down the questions you were unsure of","Logged lost marks in the error log"]
+};
+
+/* ---- dates (IST, UTC math on YYYY-MM-DD strings) ---- */
+const D = s => { const a = s.split("-").map(Number); return Date.UTC(a[0], a[1]-1, a[2]); };
+const fmtD = t => new Date(t).toISOString().slice(0,10);
+const addDays = (s,n) => fmtD(D(s) + n*864e5);
+const diffDays = (a,b) => Math.round((D(b) - D(a)) / 864e5);
+const dow = s => new Date(D(s)).getUTCDay();
+const istDate = ts => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ts));
+const todayIST = () => istDate(Date.now());
+
+/* ---- data model ---- */
+function blankUnit(){ return {st:[0,0,0,0,0,0,0,0],rate:"",cv:[],r1:0,fw:0,score:null,deferred:false,mt:0}; }
+function newProgress(){
+  const o = {v:8,units:{},pins:{},err:[],errDel:{},log:{},chk:{},rest:{},set:Object.assign({mt:0},DEF_SET),seen:0,mt:0};
+  for (const k of KEYS) o.units[k] = blankUnit();
+  return o;
+}
+function normalise(p){
+  const o = newProgress();
+  if (!p || typeof p !== "object") return o;
+  for (const k of KEYS){
+    const s = p.units && p.units[k], b = o.units[k];
+    if (s && typeof s === "object"){
+      for (let i=0;i<8;i++) b.st[i] = Number(s.st && s.st[i]) || 0;
+      b.rate = (s.rate==="s"||s.rate==="w") ? s.rate : "";
+      const n = UNITS[k].components.length;
+      b.cv = Array.isArray(s.cv) ? Array.from(new Set(s.cv.map(Number).filter(i=>i>=0&&i<n))).sort((x,y)=>x-y) : [];
+      b.r1 = Number(s.r1)||0; b.fw = Number(s.fw)||0;
+      const sc = (s.score===null||s.score===undefined||s.score==="") ? NaN : Number(s.score);
+      b.score = isNaN(sc) ? null : Math.max(0,Math.min(100,sc));
+      b.deferred = !!s.deferred; b.mt = Number(s.mt)||0;
+    }
+  }
+  if (p.pins && typeof p.pins==="object") for (const k in p.pins){ const v=p.pins[k]; if (v && typeof v==="object") o.pins[k] = {d:(typeof v.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(v.d))?v.d:null, mt:Number(v.mt)||0}; }
+  if (Array.isArray(p.err)) for (const e of p.err) if (e && UNITS[e.u] && e.id) o.err.push({id:String(e.id),u:e.u,txt:String(e.txt||""),ts:Number(e.ts)||0,mt:Number(e.mt)||0,done:!!e.done});
+  if (p.errDel && typeof p.errDel==="object") for (const k in p.errDel) o.errDel[k] = Number(p.errDel[k])||0;
+  if (p.log && typeof p.log==="object") for (const k in p.log) o.log[k] = Number(p.log[k])||0;
+  if (p.chk && typeof p.chk==="object") for (const k in p.chk){ const v=p.chk[k]; if (v) o.chk[k] = {v:!!v.v,mt:Number(v.mt)||0}; }
+  if (p.rest && typeof p.rest==="object") for (const k in p.rest){ const v=p.rest[k]; if (v) o.rest[k] = {v:!!v.v,mt:Number(v.mt)||0}; }
+  if (p.set && typeof p.set==="object"){ for (const k in DEF_SET){ const n=Number(p.set[k]); if (!isNaN(n)&&n>=0&&n<=960) o.set[k]=Math.round(n); } o.set.mt = Number(p.set.mt)||0; }
+  o.seen = Number(p.seen)||0; o.mt = Number(p.mt)||0;
+  return o;
+}
+
+/* ---- per-unit maths ---- */
+function cvFrac(k,P){ const n = UNITS[k].components.length, c = P.units[k].cv.length; return n ? Math.min(1,c/n) : 0; }
+function stepDone(k,i,P){ const u = P.units[k]; return i===0 ? (u.st[0]>0 || cvFrac(k,P)>=1) : u.st[i]>0; }
+function stepFrac(k,i,P){ const u = P.units[k]; if (i===0) return u.st[0]>0 ? 1 : cvFrac(k,P); return u.st[i]>0 ? 1 : 0; }
+function stepMin(k,i,P){
+  if (i===6) return 15; if (i===7) return 10;
+  let m = UNITS[k].fp * LF[i];
+  if (i===0 && P) m *= (1 - cvFrac(k,P));
+  return Math.max(5, Math.round(m/5)*5);
+}
+function unitPct(k,P){ let s=0; for (let i=0;i<8;i++) s += W[i]*stepFrac(k,i,P); return s; }
+function learnPct(k,P){ let s=0; for (let i=0;i<6;i++) s += W[i]*stepFrac(k,i,P); return s/80*100; }
+function learnComplete(k,P){ for (let i=0;i<6;i++) if (!stepDone(k,i,P)) return false; return true; }
+function completeDate(k,P){
+  if (!learnComplete(k,P)) return "";
+  let m = 0; const u = P.units[k]; for (let i=0;i<6;i++) if (u.st[i]>m) m = u.st[i];
+  return m ? istDate(m) : "";
+}
+function weighted(P,pred,f){ let a=0,b=0; for (const k of KEYS){ const un=UNITS[k]; if (!pred(un)) continue; a += un.fp*f(k); b += un.fp; } return b ? a/b : 0; }
+function subjReady(s,P,hyOnly){ return weighted(P,un=>un.subject===s&&(!hyOnly||un.hy),k=>unitPct(k,P)); }
+function overallReady(P,hyOnly){ return weighted(P,un=>!hyOnly||un.hy,k=>unitPct(k,P)); }
+function weakSet(P){
+  const w = {};
+  for (const k of KEYS){ const u=P.units[k]; if (u.rate==="w" || (u.score!==null && u.score<60)) w[k]=1; }
+  for (const e of P.err) if (!e.done && UNITS[e.u]) w[e.u]=1;
+  return w;
+}
+function activityMap(P){
+  const m = {}, add = (ts,min)=>{ if (ts>0){ const d=istDate(ts); m[d]=(m[d]||0)+min; } };
+  for (const k of KEYS){ const u=P.units[k]; for (let i=0;i<8;i++) add(u.st[i],stepMin(k,i,P)); add(u.r1,UNITS[k].rv); add(u.fw,20); }
+  for (const d in P.log) m[d] = Math.max(m[d]||0, P.log[d]);
+  return m;
+}
+
+/* ---- day budgets ---- */
+const examSubj = d => { for (const s in EXAMS) if (EXAMS[s]===d) return s; return ""; };
+function dayBudget(P,d){
+  if (P.rest[d] && P.rest[d].v) return {b:0,mode:"rest"};
+  const w = dow(d), S = P.set;
+  const base = w===6 ? S.sat : w===0 ? S.sun : S.wkMorn + S.wkEve;
+  if (examSubj(d)) return {b:Math.min(base,120),mode:"exam"};
+  if (examSubj(addDays(d,1))) return {b:Math.min(base,150),mode:"eve"};
+  return {b:base,mode:"normal"};
+}
+
+/* ---- the scheduler: regenerated from current progress each time ---- */
+function buildPlan(P,today){
+  const start = today < PLAN_START ? PLAN_START : today;
+  const weak = weakSet(P);
+  const S = {};
+  for (const k of KEYS){
+    const u = P.units[k]; let nk = 0; while (nk<6 && stepDone(k,nk,P)) nk++;
+    S[k] = {nk, cd:completeDate(k,P), rc1:u.st[6]>0?istDate(u.st[6]):"", rc2:u.st[7]>0, rev:u.r1>0, fw:u.fw>0};
+  }
+  const pinsBy = {};
+  for (const key in P.pins){ const p=P.pins[key]; if (p && p.d){ const d = p.d<start?start:p.d; (pinsBy[d]=pinsBy[d]||[]).push(key); } }
+  const pinOf = key => { const p=P.pins[key]; return (p&&p.d) ? (p.d<start?start:p.d) : null; };
+  const days = [], end = HORIZON > start ? HORIZON : addDays(start,60);
+  const cut = s => addDays(EXAMS[s],-2);
+  for (let d=start; d<=end; d=addDays(d,1)){
+    const bd = dayBudget(P,d), tasks = []; let rem = bd.b;
+    if (d===today){
+      let dm = 0; const dn = [];
+      for (const k of KEYS){ const u=P.units[k];
+        for (let i=0;i<8;i++) if (u.st[i]>0 && istDate(u.st[i])===today) dn.push({id:"L|"+k+"|"+i,kind:"L",u:k,k:i,min:stepMin(k,i,P),done:true,ts:u.st[i]});
+        if (u.r1>0 && istDate(u.r1)===today) dn.push({id:"V|"+k,kind:"V",u:k,k:-1,min:UNITS[k].rv,done:true,ts:u.r1});
+        if (u.fw>0 && istDate(u.fw)===today) dn.push({id:"F|"+k,kind:"F",u:k,k:-1,min:20,done:true,ts:u.fw});
+      }
+      dn.sort((a,b)=>a.ts-b.ts); for (const t of dn){ tasks.push(t); dm += t.min; }
+      rem = Math.max(0, bd.b - dm);
+    }
+    const add = t => { tasks.push(t); rem -= t.min; };
+    const L = (k,i,pin) => { const t={id:"L|"+k+"|"+i,kind:"L",u:k,k:i,min:stepMin(k,i,P)}; if (pin) t.pin=1; add(t); };
+    const placeLearn = (k,pin) => {
+      const i = S[k].nk; L(k,i,pin); S[k].nk++;
+      while (S[k].nk<6 && stepDone(k,S[k].nk,P)) S[k].nk++;
+      if (S[k].nk>=6) S[k].cd = d;
+    };
+    /* 1. pins */
+    if (bd.mode!=="rest"){
+      const pk = pinsBy[d]||[], used = {}; let ch = true;
+      while (ch){ ch = false;
+        for (const key of pk){
+          if (used[key]) continue; const a = key.split("|"), t = a[0], k = a[1]; if (!S[k]) continue;
+          if (t==="L"){ const i = +a[2];
+            if (i<6){ if (S[k].nk<=i && !stepDone(k,i,P)){
+              let blocked = false;
+              for (let j=S[k].nk;j<i;j++) if (!stepDone(k,j,P)){ const pj = pinOf("L|"+k+"|"+j); if (pj && pj>d){ blocked = true; break; } }
+              if (!blocked){ while (S[k].nk<i) placeLearn(k,1); placeLearn(k,1); used[key]=1; ch=true; } } }
+            else if (i===6){ if (!S[k].rc1 && !(P.units[k].st[6]>0)){ L(k,6,1); S[k].rc1=d; used[key]=1; ch=true; } }
+            else { if (!S[k].rc2){ L(k,7,1); S[k].rc2=true; used[key]=1; ch=true; } }
+          } else if (t==="V" && !S[k].rev){ add({id:"V|"+k,kind:"V",u:k,k:-1,min:UNITS[k].rv,pin:1}); S[k].rev=true; used[key]=1; ch=true; }
+          else if (t==="F" && !S[k].fw){ add({id:"F|"+k,kind:"F",u:k,k:-1,min:20,pin:1}); S[k].fw=true; used[key]=1; ch=true; }
+        }
+      }
+      /* 2. last-3-days windows: Fix-weak, then paper revision, spread by quota */
+      for (const s of SUBJ){
+        const e = EXAMS[s]; if (d < addDays(e,-3) || d > addDays(e,-1)) continue;
+        const left = diffDays(d,addDays(e,-1)) + 1;
+        const later = key => { const p=pinOf(key); return p && p>d; };
+        const fp = KEYS.filter(k=>UNITS[k].subject===s && UNITS[k].hy && weak[k] && !S[k].fw && !later("F|"+k));
+        let q = Math.ceil(fp.length*20/left), got = 0;
+        for (const k of fp){ if (got>=q) break; add({id:"F|"+k,kind:"F",u:k,k:-1,min:20}); S[k].fw=true; got+=20; }
+        const vp = KEYS.filter(k=>UNITS[k].subject===s && UNITS[k].hy && !S[k].rev && S[k].nk>=6 && S[k].cd && S[k].cd<d && !later("V|"+k));
+        let need = 0; for (const k of vp) need += UNITS[k].rv; q = Math.ceil(need/left); got = 0;
+        for (const k of vp){ if (got>=q) break; add({id:"V|"+k,kind:"V",u:k,k:-1,min:UNITS[k].rv}); S[k].rev=true; got+=UNITS[k].rv; }
+      }
+      /* 3. recall warm-up lane */
+      const lane = Math.min(rem, (dow(d)===0||dow(d)===6) ? 60 : 45);
+      if (lane >= 10){
+        const c = [];
+        for (const k of KEYS){ const un=UNITS[k], s=S[k]; if (un.hy && d>=EXAMS[un.subject]) continue;
+          if (s.nk>=6 && s.cd && s.cd<d && !s.rc1){ const p=pinOf("L|"+k+"|6"); if (!(p&&p>d)) c.push({k,i:6,due:s.cd}); }
+          else if (s.rc1 && !s.rc2 && s.cd && diffDays(s.cd,d)>=4 && diffDays(s.rc1,d)>=3){ const p=pinOf("L|"+k+"|7"); if (!(p&&p>d)) c.push({k,i:7,due:s.rc1}); }
+        }
+        const ex = k => UNITS[k].hy ? EXAMS[UNITS[k].subject] : "9999";
+        c.sort((a,b)=> ex(a.k)<ex(b.k)?-1:ex(a.k)>ex(b.k)?1:(a.due<b.due?-1:a.due>b.due?1:0));
+        let used = 0;
+        for (const x of c){ const m = x.i===6?15:10; if (used+m>lane) continue; L(x.k,x.i); if (x.i===6) S[x.k].rc1=d; else S[x.k].rc2=true; used+=m; }
+      }
+      /* 4. new learning in 1 (weekday: hard + minor) or up to 3 subjects (weekend) */
+      const okUnit = k => { const un=UNITS[k]; if (S[k].nk>=6) return false;
+        if (un.hy ? d>cut(un.subject) : d<=LAST_HY) return false;
+        const p = pinOf("L|"+k+"|"+S[k].nk); return !(p && p>d); };
+      const queue = s => KEYS.filter(k=>UNITS[k].subject===s && okUnit(k)).sort((a,b)=>(P.units[a].deferred?1:0)-(P.units[b].deferred?1:0) || (UNITS[b].hy?1:0)-(UNITS[a].hy?1:0));
+      const urg = s => { const q = queue(s); if (!q.length) return 0; let m = 0;
+        for (const k of q) for (let i=S[k].nk;i<6;i++) if (!stepDone(k,i,P)) m += stepMin(k,i,P);
+        let days; if (UNITS[q[0]].hy){ const soft = addDays(EXAMS[s],-4); days = d<=soft ? diffDays(d,soft)+1 : diffDays(d,cut(s))+1; } else days = diffDays(d,NONHY_DEADLINE)+1;
+        return m / Math.max(1,days); };
+      const cand = SUBJ.map(s=>({s,u:urg(s)})).filter(x=>x.u>0).sort((a,b)=>b.u-a.u);
+      const wkend = dow(d)===0 || dow(d)===6; let slots = [];
+      if (rem>=120 && cand.length>1){
+        if (wkend) slots = cand.slice(0,3);
+        else { const h = cand.find(x=>HARD[x.s]), m = cand.find(x=>!HARD[x.s]); slots = (h&&m) ? [h,m] : cand.slice(0,2); }
+      } else if (cand.length) slots = [cand[0]];
+      const sh = slots.length===3 ? [.4,.3,.3] : slots.length===2 ? (wkend?[.55,.45]:[.6,.4]) : [1], R0 = rem;
+      slots.forEach((sl,n)=>{
+        const sb = Math.round(R0*sh[n]); let used = 0;
+        for (;;){ const q = queue(sl.s); if (!q.length) break; const k=q[0], m=stepMin(k,S[k].nk,P);
+          if (used>0 && used+m>sb+10) break; if (used===0 && m>rem+10) break; placeLearn(k); used += m; }
+      });
+      for (const sl of slots){ for (;;){ const q = queue(sl.s); if (!q.length) break; const k=q[0]; if (stepMin(k,S[k].nk,P)>rem+5) break; placeLearn(k); } }
+    }
+    let used = 0; const subs = {}; for (const t of tasks){ if (!t.done) used += t.min; subs[UNITS[t.u].subject]=1; }
+    days.push({date:d,mode:bd.mode,budget:bd.b,used,tasks,subjects:Object.keys(subs)});
+  }
+  const risk = KEYS.filter(k=>UNITS[k].hy && S[k].nk<6);
+  const proj = {};
+  for (const s of SUBJ) proj[s] = weighted(P,un=>un.subject===s&&un.hy,k=>S[k].nk>=6?1:0)*100;
+  return {days,risk,proj,S};
+}
+function pastTasks(P,d){
+  const out = [];
+  for (const k of KEYS){ const u=P.units[k];
+    for (let i=0;i<8;i++) if (u.st[i]>0 && istDate(u.st[i])===d) out.push({id:"L|"+k+"|"+i,kind:"L",u:k,k:i,min:stepMin(k,i,P),done:true,ts:u.st[i]});
+    if (u.r1>0 && istDate(u.r1)===d) out.push({id:"V|"+k,kind:"V",u:k,k:-1,min:UNITS[k].rv,done:true,ts:u.r1});
+    if (u.fw>0 && istDate(u.fw)===d) out.push({id:"F|"+k,kind:"F",u:k,k:-1,min:20,done:true,ts:u.fw});
+  }
+  return out.sort((a,b)=>a.ts-b.ts);
+}
+
+/* ---- merge (GitHub is shared state; per-record last-write-wins) ---- */
+function mergeP(A,B){
+  const a = normalise(A), b = normalise(B), o = newProgress();
+  for (const k of KEYS) o.units[k] = JSON.parse(JSON.stringify(b.units[k].mt > a.units[k].mt ? b.units[k] : a.units[k]));
+  const pick = (x,y) => (y&&(!x||y.mt>x.mt)) ? y : x;
+  for (const f of ["pins","chk","rest"]){ const ks = new Set(Object.keys(a[f]).concat(Object.keys(b[f]))); for (const k of ks) o[f][k] = JSON.parse(JSON.stringify(pick(a[f][k],b[f][k]))); }
+  for (const k of new Set(Object.keys(a.errDel).concat(Object.keys(b.errDel)))) o.errDel[k] = Math.max(a.errDel[k]||0,b.errDel[k]||0);
+  const em = {}; for (const e of a.err.concat(b.err)) if (!em[e.id] || e.mt>em[e.id].mt) em[e.id] = e;
+  o.err = Object.values(em).filter(e => !(o.errDel[e.id] && o.errDel[e.id]>=e.mt)).sort((x,y)=>x.ts-y.ts);
+  for (const k of new Set(Object.keys(a.log).concat(Object.keys(b.log)))) o.log[k] = Math.max(a.log[k]||0,b.log[k]||0);
+  o.set = JSON.parse(JSON.stringify(b.set.mt > a.set.mt ? b.set : a.set));
+  o.seen = Math.max(a.seen,b.seen); o.mt = Math.max(a.mt,b.mt);
+  return o;
+}
+function stable(o){
+  if (Array.isArray(o)) return "["+o.map(stable).join(",")+"]";
+  if (o && typeof o==="object") return "{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+stable(o[k])).join(",")+"}";
+  return JSON.stringify(o);
+}
+
+/* ---- GitHub Contents API round-trip: GET, merge, PUT only if something differs ---- */
+const b64e = s => typeof btoa==="function" ? btoa(unescape(encodeURIComponent(s))) : Buffer.from(s,"utf8").toString("base64");
+const b64d = s => { s = s.replace(/\s/g,""); return typeof atob==="function" ? decodeURIComponent(escape(atob(s))) : Buffer.from(s,"base64").toString("utf8"); };
+async function ghErr(r){
+  let m = ""; try { const j = await r.json(); m = j.message || ""; } catch(e){}
+  const e = new Error(r.status===401 ? "Token rejected or expired (401)" : r.status===403 ? "Forbidden (403): "+(m||"token lacks Contents: Read and write, or rate-limited") : r.status===404 ? "Not found (404): check owner/repo/branch, and that the token covers this repository" : "GitHub "+r.status+(m?": "+m:""));
+  e.status = r.status; return e;
+}
+function ghBase(c){ return "https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+c.path.split("/").map(encodeURIComponent).join("/"); }
+function ghHeaders(c){ return {Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}; }
+async function ghRound(P,c,fx){
+  const base = ghBase(c), H = ghHeaders(c);
+  for (let n=0;n<3;n++){
+    const r = await fx(base+"?ref="+encodeURIComponent(c.branch)+"&_="+Date.now(),{headers:H,cache:"no-store"});
+    let remote = null, sha = null;
+    if (r.status!==404){ if (!r.ok) throw await ghErr(r); const j = await r.json(); sha = j.sha; remote = normalise(JSON.parse(b64d(j.content))); }
+    const merged = remote ? mergeP(P,remote) : normalise(P);
+    if (remote && stable(merged)===stable(remote)) return {P:merged,pushed:false,created:false};
+    const body = {message:"tracker: "+new Date().toISOString().slice(0,16)+"Z",content:b64e(JSON.stringify(merged,null,1)),branch:c.branch};
+    if (sha) body.sha = sha;
+    const pr = await fx(base,{method:"PUT",headers:H,body:JSON.stringify(body)});
+    if (pr.status===409 || pr.status===422){ P = merged; continue; }
+    if (!pr.ok) throw await ghErr(pr);
+    return {P:merged,pushed:true,created:!remote};
+  }
+  const e = new Error("Sync conflict: gave up after 3 tries"); e.status = 409; throw e;
+}
+
+</script>
+<script id="app">
+/* ===== APP (UI + GitHub sync wiring) ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {d:"hsc550:v8:data", g:"hsc550:v8:gh", t:"hsc550:v8:theme", tm:"hsc550:v8:timer"};
+const COL = {Mathematics:"#ef5b45",Physics:"#6c63ff",Chemistry:"#12a594","Computer Science":"#2f80ed",English:"#d99100",Tamil:"#c2468d"};
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const lget = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const lset = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
+
+function loadP(){ try { return normalise(JSON.parse(lget(LS.d))); } catch(e){ return newProgress(); } }
+function loadCfg(){
+  let c = {owner:"",repo:"",branch:"main",path:"data/progress.json",token:""};
+  try { Object.assign(c, JSON.parse(lget(LS.g)) || {}); } catch(e){}
+  if (!c.owner && /\.github\.io$/.test(location.hostname)){ c.owner = location.hostname.split(".")[0]; const r = location.pathname.split("/")[1]; if (r) c.repo = r; }
+  return c;
+}
+let P = loadP(), CFG = loadCfg(), THEME = lget(LS.t) || "light", TODAY = todayIST(), PLAN = null;
+let TM = null; try { TM = JSON.parse(lget(LS.tm)); } catch(e){}
+const V = {view:"dash", date:null, ss:null, subj:"all", whole:false, drawer:null, cq:"", eS:"all"};
+const GH = {state:"off", err:"", last:0, dirty:false, busy:false, t:null, ver:0};
+const ghOn = () => !!(CFG.owner && CFG.repo && CFG.token && CFG.path && CFG.branch);
+
+/* ---------- helpers ---------- */
+const hm = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? h+"h"+(r?" "+r+"m":"") : r+"m"; };
+const dlabel = d => new Date(D(d)).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const dlong = d => new Date(D(d)).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+const IC = {
+  dash:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  plan:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/>',
+  units:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  cls:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/>',
+  papers:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 14l2 2 4-4"/>',
+  errors:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+  moon:'<path d="M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10z"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>', check:'<path d="M5 12l5 5 9-10"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const CHECK = ic("check");
+const chip = s => `<span class="sj" style="--c:${COL[s]}">${SHORT[s]}</span>`;
+const NAV = [["dash","Dashboard","dash"],["plan","Plan","plan"],["units","Units","units"],["class","Class coverage","cls"],["papers","Papers","papers"],["errors","Error log","errors"],["settings","Settings","settings"]];
+
+/* ---------- state mutation / persistence ---------- */
+function save(){
+  GH.ver++; lset(LS.d, JSON.stringify(P));
+  if (ghOn()){ GH.dirty = true; if (GH.state!=="error") GH.state = "dirty"; pill(); clearTimeout(GH.t); GH.t = setTimeout(syncNow, 2000); }
+}
+function mut(fn){ fn(); P.mt = Date.now(); save(); render(); if (!$("sr").hidden) doSearch(); }
+function touch(k){ P.units[k].mt = Date.now(); }
+function tickId(id){
+  const a = id.split("|"), t = a[0], k = a[1], u = P.units[k], now = Date.now();
+  if (t==="L"){ const i = +a[2]; u.st[i] = u.st[i] ? 0 : now; }
+  else if (t==="V") u.r1 = u.r1 ? 0 : now;
+  else if (t==="F") u.fw = u.fw ? 0 : now;
+  u.mt = now;
+}
+function setPin(id,d){ P.pins[id] = {d:d||null, mt:Date.now()}; }
+function pinUnitToDay(k,d){
+  let n = 0;
+  for (let i=0;i<6;i++) if (!stepDone(k,i,P)){ setPin("L|"+k+"|"+i,d); n++; }
+  if (!n){ if (!(P.units[k].st[6]>0)){ setPin("L|"+k+"|6",d); n++; } else if (!(P.units[k].st[7]>0)){ setPin("L|"+k+"|7",d); n++; } else if (UNITS[k].hy && !P.units[k].r1){ setPin("V|"+k,d); n++; } }
+  return n;
+}
+function resetAll(){
+  const now = Date.now(), nb = newProgress();
+  for (const k of KEYS){ nb.units[k].mt = now; }
+  for (const k in P.pins) nb.pins[k] = {d:null,mt:now};
+  for (const e of P.err) nb.errDel[e.id] = now;
+  for (const k in P.chk) nb.chk[k] = {v:false,mt:now};
+  for (const k in P.rest) nb.rest[k] = {v:false,mt:now};
+  nb.set = Object.assign({mt:now}, DEF_SET); nb.seen = now; nb.mt = now; P = nb; save();
+}
+
+/* ---------- GitHub sync ---------- */
+function pill(){
+  const el = $("pill"); if (!el) return;
+  const st = ghOn() ? GH.state : "off";
+  const tx = {off:"Local only · connect GitHub", syncing:"Syncing…", dirty:"Saving…", ok:"Synced " + (GH.last ? new Date(GH.last).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}) : ""), error:"Sync error — tap", offline:"Offline — will retry"}[st] || st;
+  el.className = "pill " + st; el.innerHTML = `<i></i>${tx}`;
+}
+const typing = () => /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName || "");
+async function syncNow(){
+  if (!ghOn() || GH.busy) return;
+  GH.busy = true; GH.state = "syncing"; pill(); const v0 = GH.ver;
+  try {
+    const r = await ghRound(P, CFG, (u,o)=>fetch(u,o));
+    P = mergeP(P, r.P); lset(LS.d, JSON.stringify(P));
+    GH.last = Date.now(); GH.err = ""; if (GH.ver===v0) GH.dirty = false;
+    GH.state = GH.dirty ? "dirty" : "ok";
+    if (GH.dirty){ clearTimeout(GH.t); GH.t = setTimeout(syncNow, 1500); }
+    if (!typing()) render();
+  } catch(e){
+    GH.err = e.message || String(e); GH.state = e.status ? "error" : "offline";
+  } finally { GH.busy = false; pill(); if (V.view==="settings" && !typing()) render(); }
+}
+async function ghConnect(){
+  const g = id => ($(id).value || "").trim();
+  CFG = {owner:g("gh_o"), repo:g("gh_r"), branch:g("gh_b")||"main", path:(g("gh_p")||"data/progress.json").replace(/^\/+/,""), token:g("gh_t") || CFG.token};
+  if (!CFG.owner || !CFG.repo || !CFG.token){ toast("Owner, repo and token are required"); return; }
+  GH.state = "syncing"; GH.err = ""; pill();
+  try {
+    const r = await fetch("https://api.github.com/repos/"+encodeURIComponent(CFG.owner)+"/"+encodeURIComponent(CFG.repo), {headers:ghHeaders(CFG), cache:"no-store"});
+    if (!r.ok) throw await ghErr(r);
+    const j = await r.json();
+    if (j.permissions && j.permissions.push===false){ GH.err = "This token can read the repo but not write to it. Give it Contents: Read and write."; GH.state = "error"; pill(); render(); return; }
+    lset(LS.g, JSON.stringify(CFG)); GH.busy = false; GH.dirty = true; await syncNow(); toast(GH.state==="ok" ? "Connected — data lives in "+CFG.owner+"/"+CFG.repo : "Saved settings, but sync failed");
+  } catch(e){ GH.err = e.message; GH.state = e.status ? "error" : "offline"; pill(); }
+  render();
+}
+function ghDisconnect(){ CFG.token = ""; lset(LS.g, JSON.stringify(CFG)); GH.state = "off"; GH.err = ""; pill(); render(); toast("Token removed from this browser. Data in the repo is untouched."); }
+
+/* ---------- focus timer ---------- */
+function startFocus(id){
+  if (TM) stopFocus(true);
+  const a = id.split("|"), un = UNITS[a[1]];
+  TM = {id, label:(a[0]==="L"?STEPS[+a[2]]:a[0]==="V"?"Paper revision":"Fix weak points")+" · "+un.title, start:Date.now()};
+  lset(LS.tm, JSON.stringify(TM)); renderTimer();
+}
+function stopFocus(quiet){
+  if (!TM) return; const m = Math.round((Date.now()-TM.start)/60000); TM = null; lset(LS.tm, "null");
+  if (m>=1) mut(()=>{ P.log[TODAY] = (P.log[TODAY]||0) + m; }); else render();
+  if (!quiet) toast(m>=1 ? "Logged "+m+" min" : "Under a minute — not logged");
+}
+function renderTimer(){
+  const el = $("tbar"); if (!TM){ el.innerHTML = ""; return; }
+  const s = Math.floor((Date.now()-TM.start)/1000), t = Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  el.innerHTML = `<div class="tbar"><span>${ic("play")}</span><div><b id="tmv">${t}</b><br><small>${esc(TM.label)}</small></div><button class="btn sm" data-a="stopF">Stop &amp; log</button></div>`;
+}
+setInterval(()=>{ if (TM){ const e = $("tmv"); if (e){ const s = Math.floor((Date.now()-TM.start)/1000); e.textContent = Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); } } }, 1000);
+function toast(m){ const t = $("toast"); t.textContent = m; t.className = "toast"; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(()=>{ t.hidden = true; }, 3200); }
+
+/* ---------- small chart builders (hand-written SVG / CSS) ---------- */
+function gauge(p){
+  const f = .8, th = Math.PI*(1-f), c = Math.cos(th), s = Math.sin(th);
+  return `<svg viewBox="0 0 260 150" style="width:100%;max-width:300px"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs>
+  <path d="M30 125A100 100 0 0 1 230 125" pathLength="100" fill="none" stroke="var(--track)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M30 125A100 100 0 0 1 230 125" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${Math.max(.01,p).toFixed(2)} 100"/>
+  <line x1="${(130+82*c).toFixed(1)}" y1="${(125-82*s).toFixed(1)}" x2="${(130+116*c).toFixed(1)}" y2="${(125-116*s).toFixed(1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <text x="130" y="112" text-anchor="middle" font-size="36" font-weight="800" fill="var(--ink)">${Math.round(p)}%</text><text x="130" y="138" text-anchor="middle" font-size="11" fill="var(--mut)">marker = 80% goal</text></svg>`;
+}
+function rings(vals){
+  const R = [54,40,26], C = ["#ff6b4a","#8b5cf6","#14b8a6"]; let s = '<svg viewBox="0 0 130 130" width="130" height="130">';
+  R.forEach((r,i)=>{ const L = 2*Math.PI*r; s += `<circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--track)" stroke-width="10"/><circle cx="65" cy="65" r="${r}" fill="none" stroke="${C[i]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(L*vals[i]/100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 65 65)"/>`; });
+  return s + "</svg>";
+}
+function bar(p,marker){ return `<div class="bar"><b style="width:${Math.min(100,p).toFixed(1)}%"></b>${marker?`<s style="left:${marker}%"></s>`:""}</div>`; }
+function hero(){
+  return `<svg class="art" viewBox="0 0 260 260" aria-hidden="true"><defs><radialGradient id="hg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="110" r="96" fill="url(#hg)"/><circle cx="150" cy="110" r="62" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><ellipse cx="150" cy="110" rx="118" ry="38" transform="rotate(-24 150 110)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="52" cy="148" r="9" fill="#fff" fill-opacity=".9"/><circle cx="214" cy="66" r="5" fill="#fff" fill-opacity=".8"/><circle cx="196" cy="188" r="14" fill="#fff" fill-opacity=".25"/></svg>`;
+}
+
+/* ---------- views ---------- */
+function nextPaper(){ return SUBJ.find(s => EXAMS[s] >= TODAY) || null; }
+function counts(s){ let n=0,l=0; for (const k of KEYS) if (UNITS[k].subject===s && UNITS[k].hy){ n++; if (learnComplete(k,P)) l++; } return {n,l}; }
+function vDash(){
+  const ns = nextPaper(), dd = ns ? diffDays(TODAY,EXAMS[ns]) : 0, ov = overallReady(P,true);
+  const wk = weakSet(P), act = activityMap(P);
+  const learn = weighted(P,u=>u.hy,k=>learnPct(k,P)/100)*100, rec = weighted(P,u=>u.hy,k=>((P.units[k].st[6]>0?1:0)+(P.units[k].st[7]>0?1:0))/2)*100, rev = weighted(P,u=>u.hy,k=>P.units[k].r1>0?1:0)*100;
+  const today = PLAN.days.find(x=>x.date===TODAY), tl = today ? today.tasks : [];
+  let h = "";
+  if (!P.seen) h += `<div class="card c12 warn" style="margin-bottom:18px"><div class="row wrap between"><div><b>What has school already covered?</b><div class="mut">Tick topics your teachers already taught. They count towards readiness and shrink the Read time in your plan.</div></div><div class="row"><button class="btn sm" data-a="nav" data-v="class">Open class coverage</button><button class="btn sm sec" data-a="seen">Not now</button></div></div></div>`;
+  h += `<div class="grid">`;
+  if (ns){
+    const r = subjReady(ns,P,true), c = counts(ns);
+    h += `<div class="card c7"><div class="row between wrap"><div><span class="mut">Next paper</span><h2 style="margin:4px 0 0;font-size:26px">${esc(ns)}</h2><div class="mut">${dlong(EXAMS[ns])} · ${dd===0?"today":dd===1?"tomorrow":"in "+dd+" days"}</div></div><div style="text-align:right"><div class="big">${Math.round(r)}%</div><div class="mut">readiness</div></div></div><div style="margin:18px 0 8px">${bar(r,80)}</div><div class="row between wrap"><span class="mut">${c.l} of ${c.n} half-yearly units fully learned · goal 80%</span><button class="btn" data-a="nav" data-v="plan" data-d="${TODAY}">Continue</button></div></div>`;
+    h += `<div class="card c5 hero">${hero()}<h3>Countdown</h3><div class="big">${dd}</div><div style="font-weight:600;margin-top:2px">${dd===1?"day":"days"} to ${SHORT[ns]}</div><div class="mini">${SUBJ.map(s=>`<span>${SHORT[s]} ${new Date(D(EXAMS[s])).getUTCDate()} Dec</span>`).join("")}</div></div>`;
+  } else {
+    h += `<div class="card c12"><h2 style="margin:0">All six half-yearly papers are done.</h2><p class="mut">The plan now works through the rest of the book towards the March papers.</p></div>`;
+  }
+  h += `<div class="card c5"><h3>Readiness <small>half-yearly units</small></h3><div class="row" style="justify-content:center">${gauge(ov)}</div><div class="row between wrap" style="margin-top:6px"><div>${rings([learn,rec,rev])}</div><div class="leg" style="flex-direction:column;gap:8px"><span><i style="background:#ff6b4a"></i>Learned ${Math.round(learn)}%</span><span><i style="background:#8b5cf6"></i>Recalled ${Math.round(rec)}%</span><span><i style="background:#14b8a6"></i>Revised ${Math.round(rev)}%</span><span class="mut">Whole book ${Math.round(overallReady(P,false))}%</span></div></div></div>`;
+  const days7 = []; for (let i=6;i>=0;i--) days7.push(addDays(TODAY,-i));
+  const mx = Math.max(360, ...days7.map(d=>act[d]||0));
+  h += `<div class="card c7"><h3>This week <small>minutes studied (ticked work or logged time)</small></h3><div class="wk">${days7.map(d=>{ const v = act[d]||0; return `<div class="col"><small>${v?hm(v):""}</small><div class="b${d===TODAY?" t":""}" style="height:${Math.max(3,Math.round(v/mx*120))}px"></div><small>${WD[dow(d)]}</small></div>`; }).join("")}</div></div>`;
+  h += `<div class="card c6"><h3>Today <small>${dlabel(TODAY)}</small></h3>${tl.length?tl.slice(0,8).map(t=>taskRow(t,TODAY)).join(""):`<div class="note">Nothing planned for today.</div>`}${tl.length>8?`<div class="mut" style="margin:6px 0">+${tl.length-8} more in the plan</div>`:""}<button class="btn sm sec" data-a="nav" data-v="plan" data-d="${TODAY}">Open today's plan</button></div>`;
+  h += `<div class="card c6"><h3>Papers</h3>${SUBJ.map(s=>{ const r = subjReady(s,P,true), d2 = diffDays(TODAY,EXAMS[s]); return `<div style="margin-bottom:14px;cursor:pointer" data-a="nav" data-v="papers"><div class="row between"><span>${chip(s)} <span class="mut">${dlabel(EXAMS[s])}</span></span><b>${Math.round(r)}%${d2<0?" · done":""}</b></div>${bar(r,80)}</div>`; }).join("")}</div>`;
+  const st = addDays(TODAY,-77); let s0 = st; while (dow(s0)!==1) s0 = addDays(s0,-1);
+  let dots = ""; for (let i=0;i<84;i++){ const d = addDays(s0,i), v = act[d]||0; dots += `<i class="${v>=300?"l4":v>=180?"l3":v>=60?"l2":v>0?"l1":""}${d>TODAY?" f":""}" title="${dlabel(d)} · ${v?hm(v):"no study"}"></i>`; }
+  h += `<div class="card c12"><h3>Consistency <small>last 12 weeks · a missed day is just a gap, the plan re-plans itself</small></h3><div class="dots">${dots}</div></div>`;
+  return h + "</div>";
+}
+function taskRow(t,d){
+  const un = UNITS[t.u], nm = t.kind==="L" ? STEPS[t.k] : t.kind==="V" ? "Paper revision" : "Fix weak points";
+  const cvn = P.units[t.u].cv.length, pinned = P.pins[t.id] && P.pins[t.id].d;
+  const extra = t.kind==="L" && t.k===0 && cvn ? ` · ${cvn}/${un.components.length} topics already done in class` : "";
+  return `<div class="task${t.done?" done":""}"><button class="ck${t.done?" on":""}" data-a="tickT" data-id="${t.id}" aria-label="Tick">${t.done?CHECK:""}</button><div class="tm"><b data-a="openU" data-u="${t.u}" style="cursor:pointer">${nm}${pinned&&!t.done?" 📌":""}</b>${chip(un.subject)} <small>${esc(un.title)}${extra}</small></div><span class="mins">${t.min}m</span>${t.done?"":`<input class="mv" type="date" data-c="move" data-id="${t.id}" value="${pinned||d}" title="Move to another day">`}${t.done?"":`<button class="ib" data-a="focus" data-id="${t.id}" title="Start focus timer">${ic("play")}</button>`}</div>`;
+}
+function dayBlocks(day){
+  const wkend = dow(day.date)===0 || dow(day.date)===6; let c = 0, last = "", h = "";
+  for (const t of day.tasks){
+    const lab = t.done ? "Done" : wkend ? (c<180?"First half":"Second half") : (c<P.set.wkMorn?"Morning":"Evening");
+    if (lab!==last){ h += `<div class="blk">${lab}</div>`; last = lab; }
+    h += taskRow(t,day.date); if (!t.done) c += t.min;
+  }
+  return h;
+}
+function vPlan(){
+  const d = V.date || TODAY; V.date = d; const ss = V.ss || addDays(TODAY,-2);
+  let day = PLAN.days.find(x=>x.date===d);
+  if (!day){ const past = pastTasks(P,d); day = {date:d,mode:"past",budget:0,used:0,tasks:past,subjects:[]}; }
+  let strip = ""; for (let i=0;i<14;i++){ const x = addDays(ss,i), m = dayBudget(P,x).mode; strip += `<button class="dchip${x===d?" on":""}${m==="exam"||m==="eve"?" ex":""}" data-a="pickDate" data-d="${x}">${WD[dow(x)]}<small>${new Date(D(x)).getUTCDate()} ${new Date(D(x)).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})}</small></button>`; }
+  const es = examSubj(d), ev = examSubj(addDays(d,1));
+  const pend = KEYS.filter(k=>!(learnComplete(k,P) && P.units[k].st[6]>0 && P.units[k].st[7]>0 && (!UNITS[k].hy||P.units[k].r1)));
+  let opts = `<option value="">+ Add a unit to this day…</option>`;
+  for (const s of SUBJ){ const ks = pend.filter(k=>UNITS[k].subject===s); if (ks.length) opts += `<optgroup label="${esc(s)}">${ks.map(k=>`<option value="${k}">${esc(UNITS[k].title)}${UNITS[k].hy?"":" (later)"}</option>`).join("")}</optgroup>`; }
+  const isPast = d < TODAY;
+  let h = `<div class="row between wrap" style="margin-bottom:10px"><button class="btn sm sec" data-a="strip" data-n="-7">‹ Earlier</button><button class="btn sm sec" data-a="pickDate" data-d="${TODAY}">Today</button><button class="btn sm sec" data-a="strip" data-n="7">Later ›</button></div><div class="strip">${strip}</div>`;
+  h += `<div class="grid"><div class="card c8"><div class="row between wrap"><div><h2 style="margin:0">${dlong(d)}</h2><div class="mut">${d===TODAY?"Today · ":""}${es?"Exam day: "+esc(es)+" · ":ev?"Eve of "+esc(ev)+" · ":""}${isPast?"completed work":day.mode==="rest"?"rest day":hm(day.budget)+" available · "+hm(day.used)+" planned"}</div></div>${isPast?"":`<button class="btn sm sec" data-a="rest" data-d="${d}">${day.mode==="rest"?"Make it a study day":"Make it a rest day"}</button>`}</div>`;
+  h += `<div style="margin-top:12px">${day.tasks.length?dayBlocks(day):`<div class="note">${day.mode==="rest"?"Rest day. The plan has moved everything onto other days.":isPast?"Nothing ticked on this day.":"Nothing planned — everything due is already done."}</div>`}</div>`;
+  if (!isPast) h += `<div class="field" style="margin-top:14px"><select data-c="addDay">${opts}</select></div><div class="mut" style="font-size:12px">Tick any task on any day, or move it with the date box beside it. Moving a step also pulls its earlier steps along. The rest of the plan re-flows around you.</div>`;
+  h += `</div><div class="card c4"><h3>Coming up</h3>${PLAN.days.filter(x=>x.date>d).slice(0,9).map(x=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" data-a="pickDate" data-d="${x.date}"><span><b>${dlabel(x.date)}</b><br><small class="mut">${x.mode==="exam"?"Exam day":x.mode==="eve"?"Eve":x.mode==="rest"?"Rest":hm(x.used)}</small></span><span style="text-align:right">${x.subjects.slice(0,3).map(chip).join(" ")}</span></div>`).join("")}</div></div>`;
+  return h;
+}
+function cell(k,i){
+  const u = P.units[k], done = stepDone(k,i,P), half = i===0 && !u.st[0] && u.cv.length && !done;
+  return `<td><button class="ck${done?" on":half?" half":""}" data-a="tick" data-u="${k}" data-k="${i}" title="${STEPS[i]}">${done?CHECK:""}</button></td>`;
+}
+function vUnits(){
+  const wk = weakSet(P);
+  let h = `<div class="chips"><button class="fc${V.subj==="all"?" on":""}" data-a="filter" data-s="all">All</button>${SUBJ.map(s=>`<button class="fc${V.subj===s?" on":""}" data-a="filter" data-s="${esc(s)}">${SHORT[s]}</button>`).join("")}<span class="grow"></span><button class="fc${V.whole?" on":""}" data-a="whole">${V.whole?"Whole book":"Half-yearly units"}</button></div><div class="card">`;
+  h += `<table class="tbl"><tr><th style="text-align:left">Unit</th>${STEP_SHORT.map((s,i)=>`<th title="${STEPS[i]}">${s}</th>`).join("")}<th title="Paper revision">Rev</th><th title="Fix weak">Fix</th><th>%</th></tr>`;
+  for (const s of SUBJ){
+    if (V.subj!=="all" && V.subj!==s) continue;
+    const ks = KEYS.filter(k=>UNITS[k].subject===s && (V.whole || UNITS[k].hy)); if (!ks.length) continue;
+    h += `<tr class="sh"><td colspan="13">${chip(s)} &nbsp;${Math.round(subjReady(s,P,!V.whole))}% ready · paper ${dlabel(EXAMS[s])}</td></tr>`;
+    for (const k of ks){ const u = P.units[k], un = UNITS[k];
+      h += `<tr><td><span data-a="openU" data-u="${k}" style="cursor:pointer;font-weight:600">${esc(un.title)}</span>${wk[k]?" <span title='weak' style='color:var(--bad)'>⚑</span>":""}${un.hy?"":" <small class='mut'>later</small>"}</td>`;
+      for (let i=0;i<8;i++) h += cell(k,i);
+      h += un.hy ? `<td><button class="ck${u.r1?" on":""}" data-a="tickX" data-t="V" data-u="${k}">${u.r1?CHECK:""}</button></td><td><button class="ck${u.fw?" on":""}" data-a="tickX" data-t="F" data-u="${k}">${u.fw?CHECK:""}</button></td>` : `<td></td><td></td>`;
+      h += `<td><b>${Math.round(unitPct(k,P))}</b></td></tr>`;
+    }
+  }
+  return h + `</table></div><p class="mut">Rd = read, B1/B2/B5 = book-back questions by marks, Pr = practice, St = self-test, Rc1 = recall next day (blank page), Rc2 = recall four days later. A half-filled Rd means some topics were covered in class.</p>`;
+}
+function vClass(){
+  const q = V.cq.trim().toLowerCase();
+  let h = `<div class="card" style="margin-bottom:16px"><div class="field" style="margin:0"><label>Search units and topics</label><input id="cq" data-c="cq" value="${esc(V.cq)}" placeholder="e.g. integration, Newton, SQL, வினை"></div></div><div class="chips"><button class="fc${V.subj==="all"?" on":""}" data-a="filter" data-s="all">All</button>${SUBJ.map(s=>`<button class="fc${V.subj===s?" on":""}" data-a="filter" data-s="${esc(s)}">${SHORT[s]}</button>`).join("")}</div>`;
+  for (const s of SUBJ){
+    if (V.subj!=="all" && V.subj!==s) continue;
+    let body = "";
+    for (const k of KEYS){ const un = UNITS[k]; if (un.subject!==s) continue;
+      const tm = !q || un.title.toLowerCase().includes(q), idx = un.components.map((c,i)=>i).filter(i=>!q || tm || un.components[i].toLowerCase().includes(q));
+      if (!idx.length) continue; const u = P.units[k];
+      body += `<div style="margin-bottom:14px"><div class="row between"><b data-a="openU" data-u="${k}" style="cursor:pointer">${esc(un.title)}${un.hy?"":" <small class='mut'>later</small>"}</b><span class="row"><small class="mut">${u.cv.length}/${un.components.length} in class</small><button class="btn sm sec" data-a="cvAll" data-u="${k}">${u.cv.length===un.components.length?"Clear":"All"}</button></span></div>${idx.map(i=>`<div class="st"><button class="ck${u.cv.includes(i)?" on":""}" data-a="cv" data-u="${k}" data-i="${i}">${u.cv.includes(i)?CHECK:""}</button><span>${esc(un.components[i])}</span></div>`).join("")}</div>`;
+    }
+    if (body) h += `<div class="card" style="margin-bottom:16px"><h3>${chip(s)} <small>tick what school already taught</small></h3>${body}</div>`;
+  }
+  return h;
+}
+function vPapers(){
+  const wk = weakSet(P); let h = `<div class="grid">`;
+  for (const s of SUBJ){
+    const r = subjReady(s,P,true), d = diffDays(TODAY,EXAMS[s]), ks = KEYS.filter(k=>UNITS[k].subject===s && UNITS[k].hy), wl = ks.filter(k=>wk[k]);
+    const grp = (key,title,arr) => `<div class="blk">${title}</div>${arr.map((t,i)=>{ const id = s+"|"+key+"|"+i, on = P.chk[id] && P.chk[id].v; return `<div class="st"><button class="ck${on?" on":""}" data-a="chk" data-id="${esc(id)}">${on?CHECK:""}</button><span>${esc(t)}</span></div>`; }).join("")}`;
+    h += `<div class="card c6"><div class="row between wrap"><div>${chip(s)} <b style="font-size:18px">${dlong(EXAMS[s])}</b><div class="mut">${d<0?"Paper done":d===0?"Paper today":d+" days to go"} · plan projects ${Math.round(PLAN.proj[s])}% of units learned</div></div><div class="big" style="font-size:34px">${Math.round(r)}%</div></div><div style="margin:12px 0">${bar(r,80)}</div>
+    <div class="blk">Half-yearly units</div><div>${ks.map((k,i)=>{ const p = unitPct(k,P); return `<span class="uc${p>=80?" f":p>0?" h":""}" data-a="openU" data-u="${k}" title="${esc(UNITS[k].title)} · ${Math.round(p)}%" style="cursor:pointer">${i+1}</span>`; }).join("")}</div>
+    <div class="blk">Weak list ${wl.length?`(${wl.length})`:""}</div>${wl.length?wl.map(k=>`<div class="st"><span class="grow" data-a="openU" data-u="${k}" style="cursor:pointer">${esc(UNITS[k].title)}</span><small class="mut">${P.units[k].fw?"fixed":"to fix"}</small></div>`).join(""):`<div class="note">Nothing flagged. Mark a unit Shaky, enter a low self-test score, or log an error and it lands here. The plan adds a Fix-weak pass in the last 3 days.</div>`}
+    ${grp("eve","Evening before",PAPER_CHK.eve)}${grp("morn","Morning of",PAPER_CHK.morn)}${grp("after","After the paper",PAPER_CHK.after)}</div>`;
+  }
+  return h + "</div>";
+}
+function vErrors(){
+  let opts = ""; for (const s of SUBJ) opts += `<optgroup label="${esc(s)}">${KEYS.filter(k=>UNITS[k].subject===s).map(k=>`<option value="${k}">${esc(UNITS[k].title)}</option>`).join("")}</optgroup>`;
+  const list = P.err.filter(e => V.eS==="all" || UNITS[e.u].subject===V.eS).sort((a,b)=>b.ts-a.ts);
+  return `<div class="grid"><div class="card c5"><h3>Log a lost mark</h3><div class="field"><label>Unit</label><select id="e_u">${opts}</select></div><div class="field"><label>What went wrong</label><textarea id="e_t" rows="3" placeholder="e.g. sign error in definite integral; forgot the unit in the answer"></textarea></div><button class="btn" data-a="addErr">Add to error log</button><p class="mut">An open error makes its unit a weak unit: it lands in the Fix-weak pass before the paper.</p></div>
+  <div class="card c7"><div class="chips"><button class="fc${V.eS==="all"?" on":""}" data-a="errF" data-s="all">All</button>${SUBJ.map(s=>`<button class="fc${V.eS===s?" on":""}" data-a="errF" data-s="${esc(s)}">${SHORT[s]}</button>`).join("")}</div>${list.length?list.map(e=>`<div class="task${e.done?" done":""}"><button class="ck${e.done?" on":""}" data-a="doneErr" data-id="${e.id}">${e.done?CHECK:""}</button><div class="tm"><b>${esc(e.txt||"(no note)")}</b>${chip(UNITS[e.u].subject)} <small>${esc(UNITS[e.u].title)} · ${dlabel(istDate(e.ts))}</small></div><button class="ib" data-a="delErr" data-id="${e.id}" title="Delete">✕</button></div>`).join(""):`<div class="note">No errors logged yet.</div>`}</div></div>`;
+}
+function vSettings(){
+  const S = P.set, f = (k,l) => `<div class="field"><label>${l}</label><input type="number" min="0" max="16" step="0.5" data-c="set" data-f="${k}" value="${S[k]/60}"></div>`;
+  const wkTot = (S.wkMorn+S.wkEve)*5 + S.sat + S.sun;
+  const st = ghOn() ? GH.state : "off";
+  return `<div class="grid"><div class="card c6"><h3>Study hours <small>planned per day, in hours</small></h3><div class="two">${f("wkMorn","Weekday morning")}${f("wkEve","Weekday evening")}${f("sat","Saturday")}${f("sun","Sunday")}</div><div class="note">That is ${hm(wkTot)} a week. Exam days are capped at 2h and the evening before a paper at 2.5h. The plan keeps a little buffer on purpose; change these any time and the plan re-flows.</div><h3 style="margin-top:20px">Appearance</h3><div class="row"><button class="btn sm${THEME==="light"?"":" sec"}" data-a="theme" data-t="light">Light</button><button class="btn sm${THEME==="dark"?"":" sec"}" data-a="theme" data-t="dark">Dark</button></div><h3 style="margin-top:20px">Danger zone</h3><button class="btn sm bad" data-a="reset">Reset all progress</button><p class="mut">Clears progress here and in the repo. The old data stays in the repo's commit history.</p></div>
+  <div class="card c6"><h3>GitHub storage <small>this is the database</small></h3><div class="pill ${st}" style="margin-bottom:12px;box-shadow:none;background:var(--chip)"><i></i>${{off:"Not connected — data is kept in this browser only",syncing:"Syncing…",dirty:"Changes waiting to save",ok:"Connected · last sync "+(GH.last?new Date(GH.last).toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata"}):"—"),error:"Error",offline:"Offline — will retry"}[st]}</div>${GH.err?`<div class="note warn" style="margin-bottom:12px">${esc(GH.err)}</div>`:""}
+  <div class="two"><div class="field"><label>Owner</label><input id="gh_o" value="${esc(CFG.owner)}" placeholder="your-username" autocomplete="off"></div><div class="field"><label>Repository (private)</label><input id="gh_r" value="${esc(CFG.repo)}" placeholder="hsc-tracker" autocomplete="off"></div><div class="field"><label>Branch</label><input id="gh_b" value="${esc(CFG.branch)}"></div><div class="field"><label>Data file</label><input id="gh_p" value="${esc(CFG.path)}"></div></div>
+  <div class="field"><label>Fine-grained access token</label><input id="gh_t" type="password" autocomplete="off" placeholder="${CFG.token?"•••••••• saved in this browser (leave blank to keep)":"github_pat_…"}"></div>
+  <div class="row wrap"><button class="btn" data-a="ghConnect">Connect &amp; sync</button><button class="btn sec" data-a="ghNow">Sync now</button><button class="btn sec" data-a="ghOff">Remove token</button></div>
+  <div class="note" style="margin-top:14px"><b>Setup (2 minutes)</b><br>1. Create a <b>private</b> repo with a README so the branch exists.<br>2. GitHub → Settings → Developer settings → Fine-grained tokens → only that repo, <b>Contents: Read and write</b>, expiry after March 2027.<br>3. Paste owner, repo and token here and press Connect. The file <code>${esc(CFG.path)}</code> is created on first sync.<br>Every change is committed to that file about 2 seconds after you make it. The token stays in this browser only; this HTML file contains no data and no secret.</div></div></div>`;
+}
+function drawerHTML(k){
+  const un = UNITS[k], u = P.units[k], pc = unitPct(k,P);
+  const dts = i => u.st[i] ? ` · ${dlabel(istDate(u.st[i]))}` : "";
+  const errs = P.err.filter(e=>e.u===k);
+  return `<div class="dim" data-a="closeD"></div><div class="dr"><div class="row between"><div>${chip(un.subject)} <small class="mut">${un.hy?"Half-yearly":"After the half-yearly"} · ${hm(un.fp)} study</small></div><button class="ib" data-a="closeD">✕</button></div><h2>${esc(un.title)}</h2><div style="margin:8px 0 14px">${bar(pc,80)}<div class="mut" style="margin-top:4px">${Math.round(pc)}% ready</div></div>
+  <div class="blk">Steps</div>${STEPS.map((s,i)=>`<div class="st"><button class="ck${stepDone(k,i,P)?" on":(i===0&&u.cv.length?" half":"")}" data-a="tick" data-u="${k}" data-k="${i}">${stepDone(k,i,P)?CHECK:""}</button><span class="grow">${s}</span><small class="mut">${stepMin(k,i,P)}m${dts(i)}</small></div>`).join("")}
+  ${un.hy?`<div class="st"><button class="ck${u.r1?" on":""}" data-a="tickX" data-t="V" data-u="${k}">${u.r1?CHECK:""}</button><span class="grow">Paper revision</span><small class="mut">${un.rv}m</small></div><div class="st"><button class="ck${u.fw?" on":""}" data-a="tickX" data-t="F" data-u="${k}">${u.fw?CHECK:""}</button><span class="grow">Fix weak points</span><small class="mut">20m</small></div>`:""}
+  <div class="blk">Covered in class <button class="btn sm sec" data-a="cvAll" data-u="${k}" style="margin-left:8px">${u.cv.length===un.components.length?"Clear":"All"}</button></div>${un.components.map((c,i)=>`<div class="st"><button class="ck${u.cv.includes(i)?" on":""}" data-a="cv" data-u="${k}" data-i="${i}">${u.cv.includes(i)?CHECK:""}</button><span>${esc(c)}</span></div>`).join("")}
+  <div class="blk">How solid is it?</div><div class="row wrap"><button class="fc${u.rate==="s"?" on":""}" data-a="rate" data-u="${k}" data-r="s">Solid</button><button class="fc${u.rate==="w"?" on":""}" data-a="rate" data-u="${k}" data-r="w">Shaky</button><input class="in" style="width:130px" type="number" min="0" max="100" placeholder="Test score %" data-c="score" data-u="${k}" value="${u.score===null?"":u.score}"></div>
+  <div class="blk">Plan</div><div class="row wrap"><button class="fc${u.deferred?" on":""}" data-a="defer" data-u="${k}">Do last</button><input class="mv" type="date" data-c="pinDate" data-u="${k}" title="Put this unit on a day"><small class="mut">pick a day to schedule it</small></div>
+  <div class="blk">Errors in this unit</div>${errs.map(e=>`<div class="st"><button class="ck${e.done?" on":""}" data-a="doneErr" data-id="${e.id}">${e.done?CHECK:""}</button><span class="grow">${esc(e.txt)}</span><button class="ib" data-a="delErr" data-id="${e.id}">✕</button></div>`).join("")}<div class="row"><input class="in" id="de_t" placeholder="What went wrong?"><button class="btn sm" data-a="addErrU" data-u="${k}">Add</button></div></div>`;
+}
+
+/* ---------- search ---------- */
+function doSearch(){
+  const q = $("q").value.trim().toLowerCase(), box = $("sr");
+  if (!q){ box.hidden = true; return; }
+  const out = [];
+  for (const k of KEYS){ const un = UNITS[k], hit = [];
+    const tm = (un.title+" "+un.subject+" "+SHORT[un.subject]).toLowerCase().includes(q);
+    un.components.forEach((c,i)=>{ if (c.toLowerCase().includes(q)) hit.push(i); });
+    if (tm || hit.length) out.push({k,hit});
+    if (out.length>=14) break;
+  }
+  box.hidden = false;
+  box.innerHTML = out.length ? out.map(o=>{ const un = UNITS[o.k], u = P.units[o.k];
+    return `<div class="it"><div class="row between"><b data-a="openU" data-u="${o.k}" style="cursor:pointer">${esc(un.title)}</b>${chip(un.subject)}</div>${o.hit.map(i=>`<div class="tp"><span>${esc(un.components[i])}</span><button class="ck${u.cv.includes(i)?" on":""}" style="width:22px;height:22px" data-a="cv" data-u="${o.k}" data-i="${i}" title="Covered in class">${u.cv.includes(i)?CHECK:""}</button></div>`).join("")}<small class="mut">${Math.round(unitPct(o.k,P))}% ready</small></div>`; }).join("") : `<div class="it mut">No match.</div>`;
+}
+
+/* ---------- render ---------- */
+const VIEWS = {dash:vDash, plan:vPlan, units:vUnits, class:vClass, papers:vPapers, errors:vErrors, settings:vSettings};
+function render(){
+  TODAY = todayIST(); PLAN = buildPlan(P,TODAY);
+  document.documentElement.dataset.theme = THEME;
+  $("side").innerHTML = `<div class="logo"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><circle cx="17" cy="17" r="6" fill="#ff6b4a"/><ellipse cx="17" cy="17" rx="15" ry="5.5" transform="rotate(-28 17 17)" fill="none" stroke="#ffb347" stroke-width="2"/></svg><div>HSC Orbit<small>half-yearly tracker</small></div></div>${NAV.map(n=>`<button class="nv${V.view===n[0]?" on":""}" data-a="nav" data-v="${n[0]}">${ic(n[2])}${n[1]}</button>`).join("")}<div class="sp"></div><div class="tg"><button class="${THEME==="light"?"on":""}" data-a="theme" data-t="light">${ic("sun")}Light</button><button class="${THEME==="dark"?"on":""}" data-a="theme" data-t="dark">${ic("moon")}Dark</button></div>`;
+  const ns = nextPaper(), dd = ns ? diffDays(TODAY,EXAMS[ns]) : null, dn = diffDays(PLAN_START,TODAY)+1;
+  $("hello").innerHTML = `<h1>Welcome back, Chiradeep</h1><p>${ns?`${dd===0?"Paper today":dd+" days to "+SHORT[ns]}`:"Half-yearly papers done"} · no pressure, the plan re-flows from today</p>`;
+  pill();
+  $("view").innerHTML = VIEWS[V.view]();
+  $("drawer").innerHTML = V.drawer ? drawerHTML(V.drawer) : "";
+  $("bnav").innerHTML = NAV.map(n=>`<button class="${V.view===n[0]?"on":""}" data-a="nav" data-v="${n[0]}">${ic(n[2])}${n[1].split(" ")[0]}</button>`).join("");
+  renderTimer();
+}
+
+/* ---------- events ---------- */
+const ACT = {
+  nav(el){ V.view = el.dataset.v; V.drawer = null; if (el.dataset.d) V.date = el.dataset.d; $("sr").hidden = true; render(); window.scrollTo(0,0); },
+  pickDate(el){ V.date = el.dataset.d; render(); },
+  strip(el){ V.ss = addDays(V.ss || addDays(TODAY,-2), +el.dataset.n); render(); },
+  tickT(el){ mut(()=>tickId(el.dataset.id)); },
+  tick(el){ mut(()=>tickId("L|"+el.dataset.u+"|"+el.dataset.k)); },
+  tickX(el){ mut(()=>tickId(el.dataset.t+"|"+el.dataset.u)); },
+  openU(el){ V.drawer = el.dataset.u; $("sr").hidden = true; render(); },
+  closeD(){ V.drawer = null; render(); },
+  cv(el){ const k = el.dataset.u, i = +el.dataset.i; mut(()=>{ const u = P.units[k], j = u.cv.indexOf(i); if (j>=0) u.cv.splice(j,1); else { u.cv.push(i); u.cv.sort((a,b)=>a-b); } touch(k); }); },
+  cvAll(el){ const k = el.dataset.u; mut(()=>{ const u = P.units[k], n = UNITS[k].components.length; u.cv = u.cv.length===n ? [] : Array.from({length:n},(_,i)=>i); touch(k); }); },
+  rate(el){ const k = el.dataset.u, r = el.dataset.r; mut(()=>{ const u = P.units[k]; u.rate = u.rate===r ? "" : r; if (u.rate==="w") u.fw = 0; touch(k); }); },
+  defer(el){ const k = el.dataset.u; mut(()=>{ P.units[k].deferred = !P.units[k].deferred; touch(k); }); },
+  focus(el){ startFocus(el.dataset.id); },
+  stopF(){ stopFocus(); },
+  theme(el){ THEME = el.dataset.t; lset(LS.t, THEME); render(); },
+  chk(el){ const id = el.dataset.id; mut(()=>{ P.chk[id] = {v:!(P.chk[id]&&P.chk[id].v), mt:Date.now()}; }); },
+  filter(el){ V.subj = el.dataset.s; render(); },
+  whole(){ V.whole = !V.whole; render(); },
+  errF(el){ V.eS = el.dataset.s; render(); },
+  rest(el){ const d = el.dataset.d; mut(()=>{ P.rest[d] = {v:!(P.rest[d]&&P.rest[d].v), mt:Date.now()}; }); },
+  seen(){ mut(()=>{ P.seen = Date.now(); }); },
+  addErr(){ const t = $("e_t").value.trim(), u = $("e_u").value; if (!t){ toast("Write what went wrong first"); return; } mut(()=>{ P.err.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),u,txt:t,ts:Date.now(),mt:Date.now(),done:false}); }); },
+  addErrU(el){ const t = $("de_t").value.trim(); if (!t){ toast("Write what went wrong first"); return; } const u = el.dataset.u; mut(()=>{ P.err.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),u,txt:t,ts:Date.now(),mt:Date.now(),done:false}); }); },
+  doneErr(el){ mut(()=>{ const e = P.err.find(x=>x.id===el.dataset.id); if (e){ e.done = !e.done; e.mt = Date.now(); } }); },
+  delErr(el){ const id = el.dataset.id; mut(()=>{ P.err = P.err.filter(x=>x.id!==id); P.errDel[id] = Date.now(); }); },
+  ghConnect, ghNow(){ GH.dirty = true; syncNow(); }, ghOff: ghDisconnect,
+  reset(){ if (confirm("Reset ALL progress here and in the GitHub file? This cannot be undone (history stays in the repo).")){ resetAll(); render(); if (ghOn()) syncNow(); } }
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest(".srch")) $("sr").hidden = true;
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  const f = ACT[el.dataset.a]; if (f) f(el);
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-c]"); if (!el) return; const c = el.dataset.c;
+  if (c==="move"){ const id = el.dataset.id, v = el.value, cur = V.date || TODAY; mut(()=>{ if (!v || v===cur) setPin(id,null); else setPin(id,v); }); }
+  else if (c==="addDay"){ if (!el.value) return; const k = el.value, d = V.date || TODAY; mut(()=>{ pinUnitToDay(k,d); }); toast("Added to "+dlabel(d)); }
+  else if (c==="pinDate"){ if (!el.value) return; const k = el.dataset.u, v = el.value; mut(()=>{ pinUnitToDay(k,v); }); toast("Scheduled for "+dlabel(v)); }
+  else if (c==="score"){ const k = el.dataset.u, v = el.value===""?null:Math.max(0,Math.min(100,Number(el.value))); mut(()=>{ P.units[k].score = isNaN(v)?null:v; if (v!==null && v<60) P.units[k].fw = 0; touch(k); }); }
+  else if (c==="set"){ const f = el.dataset.f, h = Number(el.value); if (isNaN(h)||h<0||h>16) return; mut(()=>{ P.set[f] = Math.round(h*60); P.set.mt = Date.now(); }); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id==="q") doSearch();
+  else if (e.target.id==="cq"){ V.cq = e.target.value; $("view").innerHTML = vClass(); const n = $("cq"); n.focus(); n.setSelectionRange(n.value.length,n.value.length); }
+});
+document.addEventListener("keydown", e => { if (e.key==="/" && !typing()){ e.preventDefault(); $("q").focus(); } if (e.key==="Escape"){ $("sr").hidden = true; if (V.drawer){ V.drawer = null; render(); } } });
+window.addEventListener("beforeunload", e => { if (ghOn() && GH.dirty){ e.preventDefault(); e.returnValue = ""; } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ if (todayIST()!==TODAY) render(); if (ghOn()) syncNow(); } });
+window.addEventListener("online", () => { if (ghOn()) syncNow(); });
+setInterval(() => { if (!document.hidden && ghOn() && !GH.dirty) syncNow(); }, 180000);
+
+render();
+if (ghOn()) syncNow();
+window.__t = {get P(){ return P; }, set P(v){ P = v; }, V, GH, CFG, ACT, render, syncNow, doSearch, mut};
+
+</script>
+</body>
+</html>
