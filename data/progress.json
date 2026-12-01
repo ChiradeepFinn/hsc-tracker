@@ -1393,8 +1393,8 @@
    "u": "Maths-Ch10",
    "txt": "Whenever you're finding a degree or order, will the ordered section have to be its own degree not by taking the other one",
    "ts": 1796139475938,
-   "mt": 1796139478271,
-   "done": true
+   "mt": 1796139478939,
+   "done": false
   }
  ],
  "errDel": {},
@@ -1479,5 +1479,5 @@
   "sun": 360
  },
  "seen": 0,
- "mt": 1796139478271
+ "mt": 1796139478939
 }
