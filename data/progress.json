@@ -1377,6 +1377,59 @@
    "mt": 1796132184632
   }
  },
+ "dsub": {
+  "2026-12-01": {
+   "s": [
+    "Mathematics",
+    "Computer Science"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-02": {
+   "s": [
+    "Mathematics",
+    "Computer Science"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-03": {
+   "s": [
+    "Chemistry",
+    "Computer Science"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-04": {
+   "s": [
+    "Mathematics",
+    "Tamil"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-05": {
+   "s": [
+    "Chemistry",
+    "Mathematics",
+    "Physics"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-06": {
+   "s": [
+    "Chemistry",
+    "Mathematics",
+    "Physics"
+   ],
+   "mt": 1796132373036
+  },
+  "2026-12-07": {
+   "s": [
+    "Chemistry",
+    "Computer Science"
+   ],
+   "mt": 1796132373036
+  }
+ },
  "set": {
   "mt": 0,
   "wkMorn": 150,
@@ -1385,5 +1438,5 @@
   "sun": 360
  },
  "seen": 0,
- "mt": 1796132184632
+ "mt": 1796132373036
 }
