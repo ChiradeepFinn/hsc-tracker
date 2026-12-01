@@ -1387,7 +1387,16 @@
    "mt": 1796132446833
   }
  },
- "err": [],
+ "err": [
+  {
+   "id": "mx4v2hgiuqrt",
+   "u": "Maths-Ch10",
+   "txt": "Whenever you're finding a degree or order, will the ordered section have to be its own degree not by taking the other one",
+   "ts": 1796139475938,
+   "mt": 1796139478271,
+   "done": true
+  }
+ ],
  "errDel": {},
  "log": {},
  "chk": {},
@@ -1470,5 +1479,5 @@
   "sun": 360
  },
  "seen": 0,
- "mt": 1796139416392
+ "mt": 1796139478271
 }
