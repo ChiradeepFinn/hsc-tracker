@@ -1399,6 +1399,19 @@
    "mt": 1796219044066
   }
  },
+ "focus": {
+  "2026-12-07": {
+   "s": [
+    "Mathematics",
+    "Physics"
+   ],
+   "mt": 1796650000000
+  },
+  "2026-12-13": {
+   "s": [],
+   "mt": 1796653641259
+  }
+ },
  "err": [
   {
    "id": "mx4v2hgiuqrt",
@@ -1422,117 +1435,13 @@
    "mt": 1796132184632
   }
  },
- "dsub": {
-  "2026-12-01": {
-   "s": [
-    "Mathematics",
-    "Computer Science"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-02": {
-   "s": [
-    "Mathematics",
-    "Computer Science"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-03": {
-   "s": [
-    "Chemistry",
-    "Computer Science"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-04": {
-   "s": [
-    "Mathematics",
-    "Tamil"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-05": {
-   "s": [
-    "Chemistry",
-    "Mathematics",
-    "Physics"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-06": {
-   "s": [
-    "Chemistry",
-    "Mathematics",
-    "Physics"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-07": {
-   "s": [
-    "Chemistry",
-    "Computer Science"
-   ],
-   "mt": 1796132373036
-  },
-  "2026-12-27": {
-   "s": [
-    "Mathematics",
-    "Physics",
-    "Chemistry"
-   ],
-   "mt": 1796132431545
-  },
-  "2026-12-08": {
-   "s": [
-    "Mathematics",
-    "English"
-   ],
-   "mt": 1796179923385
-  },
-  "2026-12-09": {
-   "s": [
-    "Mathematics",
-    "Computer Science"
-   ],
-   "mt": 1796236655780
-  },
-  "2026-12-10": {
-   "s": [
-    "Chemistry",
-    "Computer Science"
-   ],
-   "mt": 1796323092144
-  },
-  "2026-12-11": {
-   "s": [
-    "Mathematics",
-    "Tamil"
-   ],
-   "mt": 1796410049614
-  },
-  "2026-12-12": {
-   "s": [
-    "Chemistry",
-    "Mathematics",
-    "Physics"
-   ],
-   "mt": 1796497381688
-  },
-  "2026-12-13": {
-   "s": [
-    "Chemistry",
-    "Mathematics",
-    "Physics"
-   ],
-   "mt": 1796583426967
-  }
- },
  "set": {
   "mt": 0,
   "wkMorn": 150,
   "wkEve": 210,
   "sat": 360,
-  "sun": 360
+  "sun": 360,
+  "maths": 180
  },
  "seen": 0,
  "mt": 1796653641259
